@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>
-Dashboard Executivo Ambiental - Sinterização
+Dashboard Inventário 2025 - Sinterização
 </title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -86,18 +86,18 @@ var(--usiminas)
 
 color:white;
 
-padding:40px;
+padding:20px;
 
 text-align:center;
 
-border-radius:18px;
+border-radius:9px;
 
-margin-bottom:25px;
+margin-bottom:12.5px;
 
 }
 
 .big-number h1{
-font-size:70px;
+font-size:35px;
 }
 
 .kpi-grid{
@@ -284,7 +284,7 @@ grid-template-columns:1fr;
         <div class="chart-card">
 
             <h3>
-                Pareto das Fontes Pontuais
+                Carga das Fontes Pontuais
             </h3>
 
             <canvas id="fontesChart"></canvas>
@@ -294,7 +294,7 @@ grid-template-columns:1fr;
         <div class="chart-card">
 
             <h3>
-                Pareto das Rotas de Movimentação
+                Carga das Rotas de Movimentação de Materiais
             </h3>
 
             <canvas id="rotasChart"></canvas>
@@ -388,7 +388,7 @@ grid-template-columns:1fr;
 
                 <ul>
                     <li>Movimentação de materiais</li>
-                    <li>CT-E201 → AF3</li>
+                    <li>Resfriador/CT-E201→ AF3</li>
                     <li>Enclausuramentos</li>
                     <li>Captação complementar</li>
                 </ul>
@@ -638,17 +638,17 @@ drawOnChartArea:false
 
 
 /* =====================================================
-PARETO ROTAS DE MOVIMENTAÇÃO
+CARGA DE ROTAS DE MOVIMENTAÇÃO DE MATERIAIS
 ===================================================== */
 
 const rotasLabels = [
 
-'CT-E201 → AF3',
-'CT-E201 → AF2',
-'CT-E201 → P40',
-'CT-E101 → AF3',
-'CT-E115 → AF3',
-'CT-E10 → AF3'
+'Resfriador/CT-E201 → AF3',
+'Resfriador/CT-E201 → AF2',
+'Resfriador/CT-E201 → P40',
+'Resfriador/CT-E101 → AF3',
+'CT-E115/Silos AF3 → AF3',
+'CT-E10/Silos AF3 → AF3'
 
 ];
 
