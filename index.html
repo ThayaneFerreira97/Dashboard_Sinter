@@ -1,781 +1,1792 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>
-Dashboard Inventário 2025 - Sinterização
-</title>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<title>Inventário de Emissões Atmosféricas | Usiminas</title>
 
 <style>
-
-:root{
-
---usiminas:#00843D;
---usiminas-dark:#006633;
-
---background:#F4F7FA;
-
---text:#1E293B;
-
---muted:#64748B;
-
---shadow:
-0 4px 12px rgba(0,0,0,.08);
-
+:root {
+  --verde:#00843D;
+  --verde-escuro:#005C2B;
+  --verde-claro:#E4F3EA;
+  --verde-medio:#23A45A;
+  --fundo:#F3F7F4;
+  --branco:#FFFFFF;
+  --texto:#24352B;
+  --cinza:#65766C;
+  --borda:#DCE8DF;
 }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI, Arial, sans-serif;
+* {
+  box-sizing:border-box;
 }
 
-body{
-background:var(--background);
-color:var(--text);
-padding-bottom:40px;
+body {
+  margin:0;
+  background:var(--fundo);
+  color:var(--texto);
+  font-family:Arial,Helvetica,sans-serif;
 }
 
-.header{
-background:linear-gradient(
-135deg,
-var(--usiminas-dark),
-var(--usiminas)
-);
-padding:30px 50px;
-color:white;
+header {
+  background:linear-gradient(
+    120deg,
+    var(--verde-escuro),
+    var(--verde)
+  );
+  color:white;
+  padding:34px 5%;
 }
 
-.container{
-max-width:1600px;
-margin:auto;
-padding:25px;
+header h1 {
+  margin:0 0 10px;
+  font-size:29px;
 }
 
-.executive-card,
-.chart-card,
-.conclusion,
-.kpi{
-
-background:white;
-border-radius:16px;
-box-shadow:var(--shadow);
-
+header p {
+  margin:0;
+  opacity:.92;
+  font-size:14px;
 }
 
-.executive-card{
-padding:30px;
-margin-bottom:25px;
-border-left:8px solid var(--usiminas);
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:16px 5%;
+  background:white;
+  border-bottom:1px solid var(--borda);
 }
 
-.big-number{
-
-background:linear-gradient(
-135deg,
-var(--usiminas-dark),
-var(--usiminas)
-);
-
-color:white;
-
-padding:20px;
-
-text-align:center;
-
-border-radius:9px;
-
-margin-bottom:12.5px;
-
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  font-weight:bold;
+  font-family:inherit;
 }
 
-.big-number h1{
-font-size:35px;
+nav button {
+  background:var(--verde-claro);
+  color:var(--verde-escuro);
 }
 
-.kpi-grid{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:18px;
-margin-bottom:30px;
+nav button.ativo,
+nav button:hover {
+  background:var(--verde);
+  color:white;
 }
 
-.kpi{
-padding:25px;
-text-align:center;
+main {
+  padding:26px 5%;
+  max-width:1450px;
+  margin:auto;
 }
 
-.kpi-value{
-font-size:36px;
-font-weight:bold;
-color:var(--usiminas-dark);
+.aba {
+  display:none;
 }
 
-.kpi-label{
-font-size:14px;
-color:#64748B;
+.aba.ativa {
+  display:block;
 }
 
-.section-title{
-
-margin-top:40px;
-margin-bottom:20px;
-
-font-size:30px;
-
-color:var(--usiminas-dark);
-
+h2 {
+  color:var(--verde-escuro);
+  margin-bottom:22px;
 }
 
-.chart-grid{
-
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:20px;
-
+h3 {
+  color:var(--verde-escuro);
+  margin-top:0;
 }
 
-.chart-card{
-
-padding:25px;
-margin-bottom:25px;
-
+.cards {
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;
+  margin-bottom:24px;
 }
 
-.chart-card h3{
-
-margin-bottom:15px;
-
+.card,
+.painel {
+  background:white;
+  padding:21px;
+  border-radius:12px;
+  box-shadow:0 3px 12px #005C2B12;
 }
 
-.chart-card canvas{
-
-height:300px !important;
-
+.card {
+  border-top:4px solid var(--verde);
 }
 
-.conclusion{
-
-padding:30px;
-
+.card small {
+  color:var(--cinza);
+  font-size:13px;
 }
 
-.conclusion ul{
-
-padding-left:20px;
-
-line-height:1.8;
-
+.card strong {
+  display:block;
+  color:var(--verde-escuro);
+  font-size:27px;
+  margin-top:12px;
 }
 
-@media(max-width:1200px){
-
-.kpi-grid{
-grid-template-columns:repeat(2,1fr);
+.card span {
+  display:block;
+  color:var(--cinza);
+  font-size:12px;
+  margin-top:8px;
 }
 
-.chart-grid{
-grid-template-columns:1fr;
+.painel {
+  margin-bottom:22px;
 }
 
+.aviso {
+  padding:15px;
+  background:#FFF5DA;
+  border-left:4px solid #D49A19;
+  border-radius:7px;
+  margin:16px 0;
+  line-height:1.6;
 }
 
+.destaque {
+  padding:16px;
+  background:var(--verde-claro);
+  border-left:4px solid var(--verde);
+  border-radius:7px;
+  margin:16px 0;
+  line-height:1.6;
+}
+
+.controles {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+input,
+select {
+  padding:11px;
+  border:1px solid var(--borda);
+  border-radius:7px;
+  background:white;
+  color:var(--texto);
+  max-width:100%;
+}
+
+input {
+  min-width:200px;
+  flex:1;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline:3px solid var(--verde-medio);
+  outline-offset:2px;
+}
+
+.tabela-wrap {
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+
+th {
+  background:var(--verde-escuro);
+  color:white;
+  text-align:left;
+  padding:13px;
+}
+
+td {
+  padding:12px;
+  border-bottom:1px solid var(--borda);
+}
+
+tr:hover td {
+  background:#F0F8F2;
+}
+
+.numero {
+  text-align:right;
+  white-space:nowrap;
+}
+.aumento {
+  color:#C0392B;
+  font-weight:bold;
+}
+
+.reducao {
+  color:#00843D;
+  font-weight:bold;
+}
+
+.sem-variacao {
+  color:#65766C;
+}
+
+.barra {
+  height:13px;
+  background:#E1EDE5;
+  border-radius:20px;
+  overflow:hidden;
+  min-width:90px;
+}
+
+.barra span {
+  display:block;
+  height:100%;
+  background:linear-gradient(
+    90deg,
+    var(--verde),
+    var(--verde-medio)
+  );
+}
+
+.grafico-item {
+  margin-bottom:17px;
+}
+
+.grafico-item p {
+  margin:0 0 7px;
+  font-size:13px;
+}
+
+.grafico-item strong {
+  color:var(--verde-escuro);
+}
+
+.legenda {
+  font-size:12px;
+  color:var(--cinza);
+  line-height:1.6;
+}
+
+.grid-dois {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+
+.badge {
+  display:inline-block;
+  background:var(--verde-claro);
+  color:var(--verde-escuro);
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+footer {
+  text-align:center;
+  padding:28px;
+  background:var(--verde-escuro);
+  color:white;
+  font-size:12px;
+  line-height:1.8;
+}
+
+@media(max-width:700px) {
+  header h1 {
+    font-size:23px;
+  }
+
+  main {
+    padding:16px;
+  }
+
+  .grid-dois {
+    grid-template-columns:1fr;
+  }
+
+  .card strong {
+    font-size:23px;
+  }
+}
 </style>
-
 </head>
+
 <body>
 
-<header class="header">
-
-    <h1>SINTERIZAÇÃO</h1>
-
-    <p>
-        Dashboard Executivo de Emissões Atmosféricas
-    </p>
-
+<header>
+  <h1>Inventário de Emissões Atmosféricas</h1>
+  <p>
+    USIMINAS | Material Particulado (MP)
+    | Inventário 2019 x Inventário 2025
+  </p>
 </header>
 
-<div class="container">
+<nav aria-label="Navegação principal">
+  <button class="ativo" data-aba="geral">
+    Visão geral
+  </button>
 
-    <div class="executive-card">
+  <button data-aba="sinter">
+    Inventário 2025 - Sinterização
+  </button>
 
-        <h2>
-            Oportunidade Estratégica Ambiental
-        </h2>
+  <button data-aba="historico">
+    Comparativo 2019 × 2025
+  </button>
 
-        <p>
+  <button data-aba="metodo">
+    Metodologia
+  </button>
+</nav>
 
-            A Sinterização representa a principal fonte de emissões de
-            material particulado da Usina, respondendo por aproximadamente
-            42,3% das emissões totais de MP. As emissões estão concentradas
-            principalmente nas Máquinas de Sínter 2 e 3 e na movimentação
-            de materiais associada aos sistemas produtivos.
+<main>
+<section id="geral" class="aba ativa">
 
-        </p>
+<h2>Visão Geral | Inventário 2025</h2>
 
-    </div>
 
-    <div class="big-number">
+<div class="painel">
+  <h3>Distribuição das emissões de MP por área</h3>
 
-        <h1>42,3%</h1>
+  <p class="legenda">
+    Taxas estimadas em kg/h.
+    As barras representam a contribuição relativa
+    de cada área em relação à maior emissão.
+  </p>
 
-        <p>
-            Participação da Sinterização nas emissões totais de MP da Usina
-        </p>
+  <div id="grafico-areas"></div>
+</div>
 
-    </div>
+<div class="painel">
 
-    <div class="kpi-grid">
+  <h3>Distribuição por tipologia de emissão</h3>
 
-        <div class="kpi">
-            <div class="kpi-value">157,7</div>
-            <div class="kpi-label">MP Total (kg/h)</div>
-        </div>
+  <div id="grafico-tipologias"></div>
 
-        <div class="kpi">
-            <div class="kpi-value">84,2</div>
-            <div class="kpi-label">Fontes Pontuais (kg/h)</div>
-        </div>
-
-        <div class="kpi">
-            <div class="kpi-value">68,1</div>
-            <div class="kpi-label">Movimentação (kg/h)</div>
-        </div>
-
-        <div class="kpi">
-            <div class="kpi-value">324,6</div>
-            <div class="kpi-label">SO₂ (kg/h)</div>
-        </div>
-
-        <div class="kpi">
-            <div class="kpi-value">61%</div>
-            <div class="kpi-label">Participação no SO₂ da Usina</div>
-        </div>
-
-    </div>
-
-    <h2 class="section-title">
-        Comparação entre Áreas
-    </h2>
-
-    <div class="chart-card">
-
-        <h3>
-            Emissões de Material Particulado (kg/h)
-        </h3>
-
-        <canvas id="areasChart"></canvas>
-
-    </div>
-
-    <h2 class="section-title">
-        Principais Contribuintes
-    </h2>
-
-    <div class="chart-grid">
-
-        <div class="chart-card">
-
-            <h3>
-                Carga das Fontes Pontuais
-            </h3>
-
-            <canvas id="fontesChart"></canvas>
-
-        </div>
-
-        <div class="chart-card">
-
-            <h3>
-                Carga das Rotas de Movimentação de Materiais
-            </h3>
-
-            <canvas id="rotasChart"></canvas>
-
-        </div>
-
-    </div>
-
-    <h2 class="section-title">
-        Matriz de Priorização de Investimentos
-    </h2>
-
-    <div class="chart-card">
-
-        <p style="margin-bottom:25px;color:#64748B;">
-
-            As oportunidades de redução estão concentradas em poucas fontes
-            e rotas de movimentação, permitindo direcionar investimentos
-            para maior retorno ambiental.
-
-        </p>
-
-        <div style="
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:20px;
-        ">
-
-            <div style="
-            background:#F8D7DA;
-            padding:20px;
-            border-radius:14px;
-            border-left:8px solid #C62828;
-            ">
-
-                <h3>Muito Alto Impacto</h3>
-
-                <ul>
-                    <li>MS3 Primário (24,4 kg/h)</li>
-                    <li>MS2 Primário (17,3 kg/h)</li>
-                    <li>Retrofit dos PEs</li>
-                    <li>Modernização dos precipitadores</li>
-                </ul>
-
-            </div>
-
-            <div style="
-            background:#FFF3CD;
-            padding:20px;
-            border-radius:14px;
-            border-left:8px solid #EF6C00;
-            ">
-
-                <h3>Alto Impacto</h3>
-
-                <ul>
-                    <li>MS2 Secundário PE (8,9 kg/h)</li>
-                    <li>MS3 Secundário FM (8,4 kg/h)</li>
-                    <li>Captação secundária</li>
-                    <li>Filtros de mangas</li>
-                </ul>
-
-            </div>
-
-            <div style="
-            background:#D4EDDA;
-            padding:20px;
-            border-radius:14px;
-            border-left:8px solid #2E7D32;
-            ">
-
-                <h3>Ganhos Rápidos</h3>
-
-                <ul>
-                    <li>Housekeeping</li>
-                    <li>Vedação de transferências</li>
-                    <li>Correção de vazamentos</li>
-                    <li>Ajustes operacionais</li>
-                </ul>
-
-            </div>
-
-            <div style="
-            background:#D1ECF1;
-            padding:20px;
-            border-radius:14px;
-            border-left:8px solid #0288D1;
-            ">
-
-                <h3>Projetos Estruturantes</h3>
-
-                <ul>
-                    <li>Movimentação de materiais</li>
-                    <li>Resfriador/CT-E201→ AF3</li>
-                    <li>Enclausuramentos</li>
-                    <li>Captação complementar</li>
-                </ul>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="conclusion">
-
-        <h2>
-            Principais Conclusões
-        </h2>
-
-        <ul>
-
-            <li>
-                A Sinterização responde por aproximadamente 42,3% das emissões de MP da Usina.
-            </li>
-
-            <li>
-                O total estimado é de 157,7 kg/h de MP.
-            </li>
-
-            <li>
-                As fontes pontuais representam aproximadamente 84,2 kg/h.
-            </li>
-
-            <li>
-                Movimentação representam aproximadamente 68,1 kg/h.
-            </li>
-
-            <li>
-                A Máquina de Sínter 3 - PE Primário é a principal fonte pontual individual.
-            </li>
-
-            <li>
-                As Máquinas de Sínter 2 e 3 devem ser consideradas a prioridade de investimento.
-            </li>
-
-        </ul>
-
-    </div>
+  <p class="legenda">
+    Classificação conforme o inventário revisado de 2025.
+  </p>
 
 </div>
+
+</section>
+
+
+<section id="sinter" class="aba">
+
+<h2>Rota de Sinterização | Inventário 2025</h2>
+
+<div class="cards">
+
+  <div class="card">
+    <small>Emissão total da Sinterização</small>
+    <strong>157,72 kg/h</strong>
+  </div>
+
+  <div class="card">
+    <small>Fontes pontuais</small>
+    <strong>84,19 kg/h</strong>
+  </div>
+
+  <div class="card">
+    <small>Movimentação de materiais</small>
+    <strong>68,07 kg/h</strong>
+  </div>
+
+  <div class="card">
+    <small>Outras emissões fugitivas</small>
+    <strong>5,44 kg/h</strong>
+  </div>
+
+  <div class="card">
+    <small>Áreas expostas</small>
+    <strong>0,023 kg/h</strong>
+  </div>
+
+</div>
+
+<div class="painel">
+
+  <h3>Composição das emissões da Sinterização</h3>
+
+  <div id="grafico-sinter"></div>
+
+</div>
+
+<div class="painel">
+
+  <h3>Detalhamento das fontes emissoras</h3>
+
+  <div class="controles">
+
+    <input
+      id="busca"
+      type="search"
+      aria-label="Pesquisar fonte ou equipamento"
+      placeholder="Pesquisar fonte ou equipamento"
+    >
+
+    <select id="tipo" aria-label="Filtrar categoria">
+      <option value="todos">
+        Todas as categorias
+      </option>
+
+      <option value="Pontual">
+        Fontes pontuais
+      </option>
+
+      <option value="Movimentação">
+        Movimentação de materiais
+      </option>
+
+      <option value="Fugitiva">
+        Emissões fugitivas
+      </option>
+
+      <option value="Área exposta">
+        Áreas expostas
+      </option>
+    </select>
+
+  </div>
+
+  <div class="tabela-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Fonte emissora</th>
+          <th>Categoria</th>
+          <th class="numero">MP (kg/h)</th>
+          <th>Participação na Sinterização</th>
+        </tr>
+      </thead>
+
+      <tbody id="tabela-fontes"></tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+</section>
+<section id="historico" class="aba">
+
+<h2>Comparativo Histórico | 2019 × 2025</h2>
+
+</div>
+
+<div class="painel">
+
+  <h3>Comparativo das fontes da Sinterização</h3>
+
+  <p class="legenda">
+    Valores em kg/h.
+    A variação percentual é calculada tomando
+    o valor de 2019 como referência.
+  </p>
+
+  <div class="tabela-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Fonte ou sistema</th>
+          <th class="numero">2019</th>
+          <th class="numero">2025</th>
+          <th class="numero">Variação (kg/h)</th>
+          <th class="numero">Variação (%)</th>
+                  </tr>
+      </thead>
+
+      <tbody id="tabela-historico"></tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<!-- =====================================================
+     GRÁFICOS DE PARETO | SINterização 2019 x 2025
+     Inserir dentro da seção id="historico"
+===================================================== -->
+
+<style>
+.pareto-bloco {
+  background: #FFFFFF;
+  padding: 22px;
+  border-radius: 12px;
+  margin: 24px 0;
+  box-shadow: 0 3px 12px #005C2B;
+}
+
+.pareto-bloco h3 {
+  color: #005C2B;
+  margin: 0 0 10px;
+}
+
+.pareto-descricao {
+  font-size: 13px;
+  color: #65766C;
+  line-height: 1.6;
+}
+
+.pareto-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 18px 0;
+  font-size: 12px;
+}
+
+.pareto-legenda span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pareto-cor {
+  width: 17px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.pareto-2019 {
+  background: #1672B8;
+}
+
+.pareto-2025 {
+  background: #23A45A;
+}
+
+.pareto-linha-2019 {
+  background: #E69A23;
+}
+
+.pareto-linha-2025 {
+  background: #1672B8;
+}
+
+.pareto-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.pareto-scroll svg {
+  display: block;
+  max-width: none;
+}
+
+.pareto-resumo {
+  background: #E4F3EA;
+  border-left: 4px solid #00843D;
+  padding: 14px;
+  margin-top: 18px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.pareto-resumo strong {
+  color: #1672B8;
+}
+</style>
+
+
+<!-- GRÁFICO 1 -->
+
+<div class="pareto-bloco">
+
+  <h3>
+   Fontes pontuais - Sinterização
+  </h3>
+
+  <p class="pareto-descricao">
+    Comparação das cargas de material particulado
+    por sistema de despoeiramento.
+    Barras: emissão em kg/h.
+    Linhas: participação percentual acumulada.
+    Ordenação decrescente pela emissão de 2025.
+  </p>
+
+  <div class="pareto-legenda">
+    <span>
+      <i class="pareto-cor pareto-2019"></i>
+      Emissão 2019
+    </span>
+
+    <span>
+      <i class="pareto-cor pareto-2025"></i>
+      Emissão 2025
+    </span>
+
+      </div>
+
+  <div class="pareto-scroll">
+    <div id="pareto-fontes"></div>
+  </div>
+
+  <div id="resumo-pareto-fontes"
+       class="pareto-resumo"></div>
+
+</div>
+
+<div class="painel">
+
+  <h3>Comparativo das Rotas de Sinterização | 2019 × 2025</h3>
+
+  <p class="legenda">
+    Comparação das cargas de material particulado (MP)
+    em kg/h por rota operacional.
+  </p>
+
+  <div class="tabela-wrap">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Fonte / Rota</th>
+          <th class="numero">2019 (kg/h)</th>
+          <th class="numero">2025 (kg/h)</th>
+          <th class="numero">Variação (kg/h)</th>
+          <th class="numero">Variação (%)</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Sínter MS3 → Silos AF3</td>
+          <td class="numero">6,36</td>
+          <td class="numero">24,04</td>
+          <td class="numero" style="color:#C0392B;font-weight:bold;">
+            +17,68
+          </td>
+          <td class="numero" style="color:#C0392B;">
+            +278,0%
+          </td>
+        </tr>
+
+        <tr>
+          <td>Sínter MS1 e 2 → Silos AF3</td>
+          <td class="numero">5,85</td>
+          <td class="numero">10,54</td>
+          <td class="numero" style="color:#C0392B;font-weight:bold;">
+            +4,69
+          </td>
+          <td class="numero" style="color:#C0392B;">
+            +80,2%
+          </td>
+        </tr>
+
+        <tr>
+          <td>Sínter MS3 → Silos AF2</td>
+          <td class="numero">3,41</td>
+          <td class="numero">7,09</td>
+          <td class="numero" style="color:#C0392B;font-weight:bold;">
+            +3,68
+          </td>
+          <td class="numero" style="color:#C0392B;">
+            +107,9%
+          </td>
+        </tr>
+
+        <tr>
+          <td>Alimentação MS3</td>
+          <td class="numero">7,55</td>
+          <td class="numero">5,03</td>
+          <td class="numero" style="color:#00843D;font-weight:bold;">
+            -2,52
+          </td>
+          <td class="numero" style="color:#00843D;">
+            -33,4%
+          </td>
+        </tr>
+
+        <tr>
+          <td>Alimentação MS2</td>
+          <td class="numero">11,15</td>
+          <td class="numero">4,44</td>
+          <td class="numero" style="color:#00843D;font-weight:bold;">
+            -6,71
+          </td>
+          <td class="numero" style="color:#00843D;">
+            -60,2%
+          </td>
+        </tr>
+
+        <tr style="background:#E4F3EA;font-weight:bold;">
+          <td>TOTAL</td>
+          <td class="numero">34,32</td>
+          <td class="numero">51,14</td>
+          <td class="numero" style="color:#C0392B;">
+            +16,82
+          </td>
+          <td class="numero" style="color:#C0392B;">
+            +49,0%
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div class="destaque">
+    <strong>Resultado do comparativo:</strong>
+    As cinco rotas analisadas apresentam aumento líquido
+    de 16,82 kg/h nas cargas estimadas de material
+    particulado, equivalente a 49,0%.
+  </div>
+
+</div>
+
+<!-- GRÁFICO 2 -->
+
+<div class="pareto-bloco">
+
+  <h3>
+    Movimentação de materiais - Sinterização
+  </h3>
+
+  <p class="pareto-descricao">
+    Comparação das cinco rotas operacionais
+    entre 2019 e 2025.
+    Barras: emissão em kg/h.
+    Ordenação decrescente pela emissão de 2025.
+  </p>
+
+  <div class="pareto-legenda">
+    <span>
+      <i class="pareto-cor pareto-2019"></i>
+      Emissão 2019
+    </span>
+
+    <span>
+      <i class="pareto-cor pareto-2025"></i>
+      Emissão 2025
+    </span>
+
+    
+  </div>
+
+  <div class="pareto-scroll">
+    <div id="pareto-rotas"></div>
+  </div>
+
+  <div id="resumo-pareto-rotas"
+       class="pareto-resumo"></div>
+
+</div>
+
+
+<script>
+(function () {
+
+  "use strict";
+
+  const NS = "http://www.w3.org/2000/svg";
+
+  const cores = {
+    ano2019: "#1672B8",
+    ano2025: "#23A45A",
+    grade: "#DCE8DF",
+    texto: "#24352B"
+  };
+
+  const numeroBR = valor =>
+    valor.toLocaleString("pt-BR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+  function svgElemento(tipo, atributos, texto) {
+
+    const elemento =
+      document.createElementNS(NS, tipo);
+
+    Object.entries(atributos || {})
+      .forEach(([chave, valor]) => {
+        elemento.setAttribute(chave, valor);
+      });
+
+    if (texto !== undefined) {
+      elemento.textContent = texto;
+    }
+
+    return elemento;
+  }
+
+  function adicionar(pai, tipo, atributos, texto) {
+
+    const elemento =
+      svgElemento(tipo, atributos, texto);
+
+    pai.appendChild(elemento);
+
+    return elemento;
+  }
+
+  function desenharPareto(
+    destinoId,
+    resumoId,
+    dados,
+    titulo
+  ) {
+
+    const destino =
+      document.getElementById(destinoId);
+
+    const resumo =
+      document.getElementById(resumoId);
+
+    if (!destino || !resumo) return;
+
+    destino.replaceChildren();
+
+    const lista = dados
+      .map(item => ({
+        nome: item[0],
+        v2019: item[1],
+        v2025: item[2]
+      }))
+      .sort((a, b) => b.v2025 - a.v2025);
+
+    const total2019 =
+      lista.reduce((s, d) => s + d.v2019, 0);
+
+    const total2025 =
+      lista.reduce((s, d) => s + d.v2025, 0);
+
+    const maior =
+      Math.max(
+        ...lista.flatMap(d => [d.v2019, d.v2025])
+      );
+
+    const larguraGrupo = 125;
+
+    const margem = {
+      esquerda: 65,
+      direita: 65,
+      superior: 65,
+      inferior: 125
+    };
+
+    const larguraGrafico =
+      lista.length * larguraGrupo;
+
+    const largura =
+      margem.esquerda +
+      larguraGrafico +
+      margem.direita;
+
+    const alturaGrafico = 340;
+
+    const altura =
+      margem.superior +
+      alturaGrafico +
+      margem.inferior;
+
+    const svg = svgElemento("svg", {
+      width: largura,
+      height: altura,
+      viewBox: `0 0 ${largura} ${altura}`,
+      role: "img",
+      "aria-label": titulo +
+        ": comparação de emissões de 2019 e 2025"
+    });
+
+    destino.appendChild(svg);
+
+    const topo = margem.superior;
+
+    const base = topo + alturaGrafico;
+
+    const escalaMax =
+      Math.ceil(maior / 10) * 10 || 10;
+
+    function posY(valor) {
+      return base -
+        (valor / escalaMax) * alturaGrafico;
+    }
+
+    function posPercentual(valor) {
+      return base -
+        (valor / 100) * alturaGrafico;
+    }
+
+    // Eixos e linhas de grade
+
+    for (let i = 0; i <= 5; i++) {
+
+      const valor = escalaMax * i / 5;
+
+      const y = posY(valor);
+
+      adicionar(svg, "line", {
+        x1: margem.esquerda,
+        y1: y,
+        x2: largura - margem.direita,
+        y2: y,
+        stroke: cores.grade,
+        "stroke-width": 1
+      });
+
+      adicionar(svg, "text", {
+        x: margem.esquerda - 10,
+        y: y + 4,
+        "text-anchor": "end",
+        "font-size": 11,
+        fill: cores.texto
+      }, numeroBR(valor));
+
+      
+    }
+
+    adicionar(svg, "text", {
+      x: margem.esquerda,
+      y: 25,
+      "font-size": 12,
+      "font-weight": "bold",
+      fill: cores.texto
+    }, "Emissão de MP (kg/h)");
+
+    adicionar(svg, "text", {
+      x: largura - margem.direita,
+      y: 25,
+      "text-anchor": "end",
+      "font-size": 12,
+      "font-weight": "bold",
+      fill: cores.texto
+    });
+
+
+
+    let acumulado2019 = 0;
+    let acumulado2025 = 0;
+
+    const pontos2019 = [];
+    const pontos2025 = [];
+
+    lista.forEach((item, indice) => {
+
+      const centro =
+        margem.esquerda +
+        indice * larguraGrupo +
+        larguraGrupo / 2;
+
+      const larguraBarra = 30;
+
+      const x2019 = centro - 34;
+      const x2025 = centro + 4;
+
+      const y2019 = posY(item.v2019);
+      const y2025 = posY(item.v2025);
+
+      // Barras 2019
+
+      const barra2019 = adicionar(svg, "rect", {
+        x: x2019,
+        y: y2019,
+        width: larguraBarra,
+        height: base - y2019,
+        rx: 3,
+        fill: cores.ano2019
+      });
+
+      adicionar(
+        barra2019,
+        "title",
+        {},
+        `${item.nome}\n2019: ${numeroBR(item.v2019)} kg/h`
+      );
+
+      // Barras 2025
+
+      const barra2025 = adicionar(svg, "rect", {
+        x: x2025,
+        y: y2025,
+        width: larguraBarra,
+        height: base - y2025,
+        rx: 3,
+        fill: cores.ano2025
+      });
+
+      adicionar(
+        barra2025,
+        "title",
+        {},
+        `${item.nome}\n2025: ${numeroBR(item.v2025)} kg/h`
+      );
+
+      // Valores acima das barras
+
+      adicionar(svg, "text", {
+        x: x2019 + larguraBarra / 2,
+        y: y2019 - 7,
+        "text-anchor": "middle",
+        "font-size": 10,
+        fill: cores.ano2019
+      }, numeroBR(item.v2019));
+
+      adicionar(svg, "text", {
+        x: x2025 + larguraBarra / 2,
+        y: y2025 - 7,
+        "text-anchor": "middle",
+        "font-size": 10,
+        fill: cores.ano2025
+      }, numeroBR(item.v2025));
+
+      acumulado2019 += item.v2019;
+      acumulado2025 += item.v2025;
+
+      const p2019 =
+        total2019 > 0
+          ? acumulado2019 / total2019 * 100
+          : 0;
+
+      const p2025 =
+        total2025 > 0
+          ? acumulado2025 / total2025 * 100
+          : 0;
+
+      pontos2019.push({
+        x: centro,
+        y: posPercentual(p2019),
+        percentual: p2019
+      });
+
+      pontos2025.push({
+        x: centro,
+        y: posPercentual(p2025),
+        percentual: p2025
+      });
+
+      // Identificação das fontes
+
+      const texto = adicionar(svg, "text", {
+        x: centro,
+        y: base + 22,
+        "text-anchor": "middle",
+        "font-size": 10,
+        fill: cores.texto
+      });
+
+      const palavras = item.nome.split(" ");
+
+      const linhas = [];
+      let linha = "";
+
+      palavras.forEach(palavra => {
+
+        if ((linha + " " + palavra).length > 19) {
+          if (linha) linhas.push(linha);
+          linha = palavra;
+        } else {
+          linha += (linha ? " " : "") + palavra;
+        }
+
+      });
+
+      if (linha) linhas.push(linha);
+
+      linhas.slice(0, 5).forEach((parte, i) => {
+
+        adicionar(texto, "tspan", {
+          x: centro,
+          dy: i === 0 ? 0 : 13
+        }, parte);
+
+      });
+
+      adicionar(
+        texto,
+        "title",
+        {},
+        item.nome
+      );
+
+    });
+
+  }
+
+
+  // ===============================================
+  // DADOS DO GRÁFICO 1
+  // Utiliza o array "historico" do seu HTML
+  // ===============================================
+
+  const dadosFontes = [
+    [
+      "MS3 Primário PE",
+      58.0041108710082,
+      24.409807486446
+    ],
+    [
+      "MS2 Primário PE",
+      20.6188953917288,
+      17.3401558629824
+    ],
+    [
+      "MS1 Primário PE",
+      23.1222998756501,
+      4.04165164669259
+    ],
+    [
+      "MS2 Secundário PE",
+      26.6114659842298,
+      8.93759513795419
+    ],
+    [
+      "MS3 Secundário PE",
+      16.3942344838813,
+      5.15850332408739
+    ],
+    [
+      "MS2 Sec. FM10",
+      9.24932795761325,
+      3.6970957909597
+    ],
+    [
+      "MS2 Sec. FM8",
+      4.04107632574058,
+      4.41858347740686
+    ],
+    [
+      "MS3 Sec. FM8",
+      2.95633411643836,
+      8.40973616257558
+    ],
+    [
+      "Coque-Buncker",
+      7.35514564006849,
+      1.0754314515
+    ]
+  ];
+
+
+  // ===============================================
+  // DADOS DO GRÁFICO 2
+  // Mesmos valores da tabela de rotas
+  // ===============================================
+
+  const dadosRotas = [
+    [
+      "Sínter MS3 → Silos AF3",
+      6.36,
+      24.04
+    ],
+    [
+      "Sínter MS1 e 2 → Silos AF3",
+      5.85,
+      10.54
+    ],
+    [
+      "Sínter MS3 → Silos AF2",
+      3.41,
+      7.09
+    ],
+    [
+      "Alimentação MS3",
+      7.55,
+      5.03
+    ],
+    [
+      "Alimentação MS2",
+      11.15,
+      4.44
+    ]
+  ];
+
+
+  // Renderização
+
+  desenharPareto(
+    "pareto-fontes",
+    "resumo-pareto-fontes",
+    dadosFontes,
+    "Fontes pontuais da Sinterização"
+  );
+
+  desenharPareto(
+    "pareto-rotas",
+    "resumo-pareto-rotas",
+    dadosRotas,
+    "Rotas de Sinterização"
+  );
+
+})();
+</script>
+
+<!-- FIM DOS GRÁFICOS DE PARETO -->
+  
+
+
+</section>
+
+
+<section id="metodo" class="aba">
+
+<h2>Metodologia e Rastreabilidade</h2>
+
+<div class="painel">
+
+  <h3>Critérios gerais</h3>
+
+  <ul>
+    <li>
+      Poluente principal: material particulado total (MP).
+    </li>
+
+    <li>
+      Unidade principal: quilogramas por hora (kg/h).
+    </li>
+
+    <li>
+      Ano-base principal: 2025.
+    </li>
+
+    <li>
+      Histórico de referência: inventário de 2019.
+    </li>
+
+    <li>
+      Fontes pontuais, fugitivas, movimentações
+      de materiais e áreas expostas
+      apresentadas separadamente.
+    </li>
+
+    <li>
+      Comparações históricas condicionadas
+      à equivalência das fontes e metodologias.
+    </li>
+  </ul>
+
+</div>
+
+<div class="painel">
+
+  <h3>Fórmulas utilizadas no dashboard</h3>
+
+  <p>
+    <strong>Participação percentual:</strong>
+  </p>
+
+  <p>
+    Participação (%) =
+    (Emissão da fonte / Emissão total) × 100
+  </p>
+
+  <p>
+    <strong>Diferença absoluta:</strong>
+  </p>
+
+  <p>
+    Diferença (kg/h) =
+    Emissão 2025 - Emissão 2019
+  </p>
+
+  <p>
+    <strong>Variação percentual:</strong>
+  </p>
+
+  <p>
+    Variação (%) =
+    [(Emissão 2025 - Emissão 2019)
+    / Emissão 2019] × 100
+  </p>
+
+  <p class="legenda">
+    A variação percentual somente é calculada
+    quando existe valor histórico diferente de zero.
+  </p>
+
+</div>
+
+<div class="painel">
+
+  <h3>Fontes dos dados</h3>
+
+  <p>
+    <strong>Inventário 2025:</strong><br>
+    Resumo - Inventário de Emissões Atmosféricas -
+    Usiminas_2025_rev.xlsx
+  </p>
+
+  <p>
+    <strong>Histórico 2019:</strong><br>
+    Planilha bruta do Inventário -
+    Usiminas - Projetos Capex_atualizado.xlsx
+  </p>
+
+  <p class="legenda">
+    Os dados apresentados são estimativas
+    de inventário e devem ser interpretados
+    considerando as premissas de cada estudo.
+  </p>
+
+</div>
+
+</section>
+
+</main>
 <script>
 
-/* =====================================================
-COMPARAÇÃO ENTRE ÁREAS
-===================================================== */
+const TOTAL_MP = 373.214863076944;
+const TOTAL_SINTER = 157.723803330304;
 
-new Chart(
-document.getElementById('areasChart'),
-{
-    type:'bar',
+const areas = [
+  ["Sinterizações",157.723803330304],
+  ["Altos-Fornos",85.15106564899],
+  ["Aciarias",70.7712741133078],
+  ["Vias de tráfego",13.5309468838337],
+  ["Coquerias",11.7224353230415],
+  ["Laminação a Quente",8.51830848566601],
+  ["Laminação a Frio",7.80540717965276],
+  ["Energia e Utilidades",7.39287562164353],
+  ["Transportes",4.29840472603277],
+  ["Revestidos",3.79589269684352],
+  ["Oficinas de Manutenção",2.27677250313333],
+  ["Usiroll",0.211984514],
+  ["Máquinas e equipamentos",0.0156920504942466],
+  ["Carboquímica",0]
+];
 
-    data:{
+const tipologias = [
+  ["Fontes pontuais",163.602071605239],
+  ["Emissões fugitivas",99.4312211305044],
+  ["Movimentação de materiais",96.5976103035898],
+  ["Vias de tráfego",13.5309468838337],
+  ["Áreas expostas",0.0373211032824779],
+  ["Máquinas e equipamentos",0.0156920504942466]
+];
 
-        labels:[
-            'Sinterização',
-            'Altos-Fornos',
-            'Aciarias',
-            'Vias',
-            'Coquerias'
-        ],
+const composicaoSinter = [
+  ["Fontes pontuais",84.1941431395538],
+  ["Movimentação de materiais",68.0672818645274],
+  ["Outras fugitivas",5.43903686882223],
+  ["Áreas expostas",0.0233414574008455]
+];
 
-        datasets:[{
+const fontes = [
+  ["Máquina de Sínter 3 - Despoeiramento Primário (PE)",
+   "Pontual",24.409807486446],
 
-            label:'MP (kg/h)',
+  ["Máquina de Sínter 2 - Despoeiramento Primário (PE)",
+   "Pontual",17.3401558629824],
 
-            data:[
-                157.72,
-                85.15,
-                70.77,
-                13.53,
-                11.72
-            ],
+  ["Máquina de Sínter 2 - Despoeiramento Secundário (PE)",
+   "Pontual",8.93759513795419],
 
-            backgroundColor:[
-                '#C62828',
-                '#EF6C00',
-                '#F9A825',
-                '#0288D1',
-                '#546E7A'
-            ],
+  ["Máquina de Sínter 3 - Despoeiramento Secundário (FM 8 câmaras)",
+   "Pontual",8.40973616257558],
 
-            borderRadius:10
+  ["Máquina de Sínter 3 - Despoeiramento Secundário (PE)",
+   "Pontual",5.15850332408739],
 
-        }]
+  ["Máquina de Sínter 2 - Despoeiramento Secundário (FM 8 câmaras)",
+   "Pontual",4.41858347740686],
 
-    },
+  ["Transporte de Coque para Altos Fornos - Despoeiramento",
+   "Pontual",4.32396108],
 
-    options:{
-        responsive:true,
-        indexAxis:'y',
+  ["Máquina de Sínter 1 - Despoeiramento Primário (PE)",
+   "Pontual",4.04165164669259],
 
-        plugins:{
-            legend:{
-                display:false
-            }
-        }
+  ["Máquina de Sínter 2 - Despoeiramento Secundário (FM 10 câmaras)",
+   "Pontual",3.6970957909597],
+
+  ["Sinterização 2 - Filtro de Mangas 3 Câmaras - EG08B",
+   "Pontual",2.38162171894903],
+
+  ["Coque-Buncker - Despoeiramento a Úmido",
+   "Pontual",1.0754314515],
+
+  ["Transferências - Movimentação de materiais nas Sinterizações",
+   "Movimentação",68.0672818645274],
+
+  ["Outras emissões fugitivas da Sinterização",
+   "Fugitiva",5.43903686882223],
+
+  ["Pilhas de minério e matérias-primas",
+   "Área exposta",0.0233414574008455]
+];
+
+const historico = [
+  [
+    "Máquina de Sínter 3 - Desp. Primário (PE)",
+    58.0041108710082,
+    24.409807486446
+    
+  ],
+  [
+    "Máquina de Sínter 2 - Desp. Primário (PE)",
+    20.6188953917288,
+    17.3401558629824
+    
+  ],
+  [
+    "Máquina de Sínter 1 - Desp. Primário (PE)",
+    23.1222998756501,
+    4.04165164669259
+  
+  ],
+  [
+    "Máquina de Sínter 2 - Desp. Secundário (PE)",
+    26.6114659842298,
+    8.93759513795419
+    
+  ],
+  [
+    "Máquina de Sínter 3 - Desp. Secundário (PE)",
+    16.3942344838813,
+    5.15850332408739
+   
+  ],
+  [
+    "Máquina de Sínter 2 - Desp. Secundário (FM 10 câmaras)",
+    9.24932795761325,
+    3.6970957909597
+    
+  ],
+  [
+    "Máquina de Sínter 2 - Desp. Secundário (FM 8 câmaras)",
+    4.04107632574058,
+    4.41858347740686
+    
+  ],
+  [
+    "Máquina de Sínter 3 - Desp. Secundário (FM 8 câmaras)",
+    2.95633411643836,
+    8.40973616257558
+    
+  ],
+  [
+    "Coque-Buncker - Desp. a Úmido",
+   7.35514564006849,
+    1.0754314515
+
+  ],
+  ];
+
+const formato = numero => {
+  if(numero === null || !Number.isFinite(numero)) {
+    return "Não disponível";
+  }
+
+  return numero.toLocaleString("pt-BR",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+};
+
+const percentual = numero => {
+  if(!Number.isFinite(numero)) {
+    return "Não disponível";
+  }
+
+  return numero.toLocaleString("pt-BR",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  }) + "%";
+};
+
+function criarBarra(valor,maximo) {
+
+  const largura = maximo > 0
+    ? Math.max(0,Math.min(100,valor/maximo*100))
+    : 0;
+
+  const div = document.createElement("div");
+  div.className = "barra";
+
+  const span = document.createElement("span");
+  span.style.width = largura + "%";
+
+  div.appendChild(span);
+
+  return div;
+}
+
+function criarCelula(linha,texto,classe) {
+
+  const td = document.createElement("td");
+
+  td.textContent = texto;
+
+  if(classe) {
+    td.className = classe;
+  }
+
+  linha.appendChild(td);
+
+  return td;
+}
+
+function renderGrafico(id,dados,total) {
+
+  const destino = document.getElementById(id);
+
+  if(!destino) return;
+
+  destino.replaceChildren();
+
+  const maximo = Math.max(...dados.map(item=>item[1]));
+
+  dados.forEach(([nome,valor])=>{
+
+    const item = document.createElement("div");
+    item.className = "grafico-item";
+
+    const titulo = document.createElement("p");
+
+    const participacao = total > 0
+      ? valor / total * 100
+      : 0;
+
+    titulo.textContent =
+      nome + " | " +
+      formato(valor) + " kg/h | " +
+      percentual(participacao);
+
+    item.appendChild(titulo);
+
+    item.appendChild(criarBarra(valor,maximo));
+
+    destino.appendChild(item);
+
+  });
+}
+
+function renderFontes() {
+
+  const destino =
+    document.getElementById("tabela-fontes");
+
+  destino.replaceChildren();
+
+  const busca =
+    document.getElementById("busca")
+      .value.toLocaleLowerCase("pt-BR");
+
+  const tipo =
+    document.getElementById("tipo").value;
+
+  const filtradas = fontes.filter(f=>
+    (tipo === "todos" || f[1] === tipo) &&
+    f[0].toLocaleLowerCase("pt-BR").includes(busca)
+  ).sort((a,b)=>b[2]-a[2]);
+
+  if(!filtradas.length) {
+
+    const tr = document.createElement("tr");
+
+    const td = criarCelula(
+      tr,
+      "Nenhuma fonte encontrada."
+    );
+
+    td.colSpan = 4;
+
+    destino.appendChild(tr);
+
+    return;
+  }
+
+  filtradas.forEach(f=>{
+
+    const tr = document.createElement("tr");
+
+    criarCelula(tr,f[0]);
+
+    criarCelula(tr,f[1]);
+
+    criarCelula(
+      tr,
+      formato(f[2]),
+      "numero"
+    );
+
+    const td = document.createElement("td");
+
+    const participacao =
+      f[2] / TOTAL_SINTER * 100;
+
+    td.appendChild(
+      criarBarra(f[2],TOTAL_SINTER)
+    );
+
+    const label = document.createElement("small");
+
+    label.textContent =
+      percentual(participacao);
+
+    td.appendChild(label);
+
+    tr.appendChild(td);
+
+    destino.appendChild(tr);
+
+  });
+}
+
+function renderHistorico() {
+
+  const destino =
+    document.getElementById("tabela-historico");
+
+  destino.replaceChildren();
+
+  historico.forEach(f => {
+
+    const tr = document.createElement("tr");
+
+    const valor2019 = f[1];
+    const valor2025 = f[2];
+
+    const diferenca =
+      valor2025 === null
+      ? null
+      : valor2025 - valor2019;
+
+    const variacao =
+      diferenca === null || valor2019 === 0
+      ? null
+      : diferenca / valor2019 * 100;
+
+    // Define a cor conforme a variação
+    const classeVariacao =
+      diferenca === null
+      ? "numero"
+      : diferenca > 0
+      ? "numero aumento"
+      : diferenca < 0
+      ? "numero reducao"
+      : "numero sem-variacao";
+
+    // Adiciona o sinal + nos aumentos
+    function formatarVariacao(valor, porcentagem = false) {
+
+      if (valor === null) {
+        return "Não disponível";
+      }
+
+      const sinal = valor > 0 ? "+" : "";
+
+      return sinal +
+        formato(valor) +
+        (porcentagem ? "%" : "");
     }
+
+    criarCelula(tr, f[0]);
+
+    criarCelula(
+      tr,
+      formato(valor2019),
+      "numero"
+    );
+
+    criarCelula(
+      tr,
+      formato(valor2025),
+      "numero"
+    );
+
+    // Diferença em kg/h
+    criarCelula(
+      tr,
+      formatarVariacao(diferenca),
+      classeVariacao
+    );
+
+    // Variação percentual
+    criarCelula(
+      tr,
+      formatarVariacao(variacao, true),
+      classeVariacao
+    );
+
+    destino.appendChild(tr);
+
+  });
+
 }
+
+document.querySelectorAll("nav button")
+  .forEach(botao=>{
+
+    botao.addEventListener("click",()=>{
+
+      document.querySelectorAll("nav button")
+        .forEach(b=>b.classList.remove("ativo"));
+
+      document.querySelectorAll(".aba")
+        .forEach(a=>a.classList.remove("ativa"));
+
+      botao.classList.add("ativo");
+
+      document.getElementById(
+        botao.dataset.aba
+      ).classList.add("ativa");
+
+    });
+
+  });
+
+document.getElementById("busca")
+  .addEventListener("input",renderFontes);
+
+document.getElementById("tipo")
+  .addEventListener("change",renderFontes);
+
+renderGrafico(
+  "grafico-areas",
+  areas,
+  TOTAL_MP
 );
 
-
-/* =====================================================
-PARETO FONTES PONTUAIS
-===================================================== */
-
-const fontesLabels = [
-
-'MS3-Desp. Prim.(PE)',
-'MS2-Desp. Prim.(PE)',
-'MS2-Desp Sec.(PE)',
-'MS3-Desp Sec.(FM 8)',
-'MS3-Desp Sec.(PE)',
-'MS2-Desp Sec.(FM 8)',
-'Transp. de Coque para AFs- Desp. (FM 8)',
-'MS1-Desp. Prim.(PE)'
-
-];
-
-const fontesValores = [
-
-24.41,
-17.34,
-8.94,
-8.41,
-5.16,
-4.42,
-4.32,
-4.04
-
-];
-
-const totalFontes = 84.19;
-
-let acumuladoFontes = [];
-let somaFontes = 0;
-
-fontesValores.forEach(v=>{
-
-somaFontes += v;
-
-acumuladoFontes.push(
-
-Number(
-(
-(somaFontes / totalFontes) * 100
-).toFixed(1)
-)
-
+renderGrafico(
+  "grafico-tipologias",
+  tipologias,
+  TOTAL_MP
 );
 
-});
-
-new Chart(
-document.getElementById('fontesChart'),
-{
-
-data:{
-
-labels:fontesLabels,
-
-datasets:[
-
-{
-
-type:'bar',
-
-label:'MP (kg/h)',
-
-data:fontesValores,
-
-backgroundColor:'#00843D',
-
-borderRadius:8,
-
-yAxisID:'y'
-
-},
-
-{
-
-type:'line',
-
-label:'Acumulado (%)',
-
-data:acumuladoFontes,
-
-borderColor:'#C62828',
-
-backgroundColor:'#C62828',
-
-borderWidth:3,
-
-tension:0.3,
-
-pointRadius:5,
-
-yAxisID:'y1'
-
-}
-
-]
-
-},
-
-options:{
-
-responsive:true,
-
-plugins:{
-legend:{
-position:'bottom'
-}
-},
-
-scales:{
-
-y:{
-beginAtZero:true
-},
-
-y1:{
-
-position:'right',
-
-min:0,
-max:100,
-
-grid:{
-drawOnChartArea:false
-}
-
-}
-
-}
-
-}
-
-}
+renderGrafico(
+  "grafico-sinter",
+  composicaoSinter,
+  TOTAL_SINTER
 );
 
+renderFontes();
 
-/* =====================================================
-CARGA DE ROTAS DE MOVIMENTAÇÃO DE MATERIAIS
-===================================================== */
-
-const rotasLabels = [
-
-'Resfriador/CT-E201 → AF3',
-'Resfriador/CT-E201 → AF2',
-'Resfriador/CT-E201 → P40',
-'Resfriador/CT-E101 → AF3',
-'CT-E115/Silos AF3 → AF3',
-'CT-E10/Silos AF3 → AF3'
-
-];
-
-const rotasValores = [
-
-13.05,
-3.83,
-2.61,
-2.60,
-1.36,
-1.16
-
-];
-
-const totalRotas = 68.07;
-
-let acumuladoRotas = [];
-let somaRotas = 0;
-
-rotasValores.forEach(v=>{
-
-somaRotas += v;
-
-acumuladoRotas.push(
-
-Number(
-(
-(somaRotas / totalRotas) * 100
-).toFixed(1)
-)
-
-);
-
-});
-
-new Chart(
-document.getElementById('rotasChart'),
-{
-
-data:{
-
-labels:rotasLabels,
-
-datasets:[
-
-{
-
-type:'bar',
-
-label:'MP (kg/h)',
-
-data:rotasValores,
-
-backgroundColor:'#0288D1',
-
-borderRadius:8,
-
-yAxisID:'y'
-
-},
-
-{
-
-type:'line',
-
-label:'Acumulado (%)',
-
-data:acumuladoRotas,
-
-borderColor:'#C62828',
-
-backgroundColor:'#C62828',
-
-borderWidth:3,
-
-pointRadius:5,
-
-tension:0.3,
-
-yAxisID:'y1'
-
-}
-
-]
-
-},
-
-options:{
-
-responsive:true,
-
-plugins:{
-
-legend:{
-position:'bottom'
-}
-
-},
-
-scales:{
-
-y:{
-beginAtZero:true
-},
-
-y1:{
-
-position:'right',
-
-min:0,
-max:100,
-
-grid:{
-drawOnChartArea:false
-}
-
-}
-
-}
-
-}
-
-}
-);
+renderHistorico();
 
 </script>
 
-</body>
+<footer>
+  USIMINAS | Inventário de Emissões Atmosféricas
+  <br>
+  Material Particulado | 2019 e 2025
+  <br>
+  Análise técnica de emissões atmosféricas
+</footer>
 
+</body>
 </html>
