@@ -185,6 +185,157 @@ footer {
   .card strong {font-size:23px}
   .hierarquia-total {float:none;display:block;margin:7px 0 0}
 }
+
+/* Comparativo de rotas expansível */
+.rota-clicavel {
+  cursor: pointer;
+  background: #E4F3EA;
+  font-weight: bold;
+}
+
+.rota-clicavel:hover td {
+  background: #D3EBDD;
+}
+
+.rota-clicavel:focus-visible {
+  outline: 3px solid #23A45A;
+  outline-offset: -3px;
+}
+
+.rota-detalhe td {
+  background: #F7FAF8;
+  padding: 16px;
+}
+
+.rota-detalhe table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rota-detalhe th {
+  background: #00843D;
+  color: white;
+}
+
+.rota-detalhe td {
+  background: white;
+  border-bottom: 1px solid #DCE8DF;
+}
+
+.rota-indicador {
+  color: #00843D;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.rota-aviso {
+  font-size: 12px;
+  color: #65766C;
+  margin-bottom: 12px;
+}
+/* Hierarquia integrada à tabela de fontes */
+
+.tabela-detalhamento {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-detalhamento td {
+  vertical-align: middle;
+}
+
+.tabela-detalhamento .linha-grupo td {
+  background: #E4F3EA;
+  color: #005C2B;
+  font-weight: bold;
+}
+
+.tabela-detalhamento .linha-tipologia td {
+  background: #F0F8F2;
+  color: #005C2B;
+  font-weight: bold;
+}
+
+.tabela-detalhamento .linha-rota td {
+  background: #F7FAF8;
+  color: #005C2B;
+}
+
+.tabela-detalhamento .linha-fonte td:first-child {
+  padding-left: 42px;
+}
+
+.tabela-detalhamento .linha-rota td:first-child {
+  padding-left: 28px;
+}
+
+.tabela-detalhamento .linha-tipologia td:first-child {
+  padding-left: 16px;
+}
+
+.tabela-detalhamento .linha-grupo,
+.tabela-detalhamento .linha-tipologia,
+.tabela-detalhamento .linha-rota {
+  cursor: pointer;
+}
+
+.tabela-detalhamento .linha-grupo:hover td,
+.tabela-detalhamento .linha-tipologia:hover td,
+.tabela-detalhamento .linha-rota:hover td {
+  background: #D3EBDD;
+}
+
+.tabela-detalhamento tr:focus-visible {
+  outline: 3px solid #23A45A;
+  outline-offset: -3px;
+}
+
+.tabela-detalhamento .indicador {
+  display: inline-block;
+  width: 20px;
+  color: #00843D;
+  font-weight: bold;
+}
+
+.tabela-detalhamento .subtexto {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #65766C;
+  font-weight: normal;
+}
+
+.tabela-detalhamento .fonte-detalhe {
+  background: #FFFFFF;
+}
+
+.tabela-detalhamento .fonte-detalhe td {
+  padding: 14px;
+}
+
+.tabela-detalhamento .fonte-detalhe table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela-detalhamento .fonte-detalhe th {
+  background: #00843D;
+  color: white;
+}
+
+.tabela-detalhamento .fonte-detalhe td {
+  background: white;
+}
+
+.tabela-detalhamento tr[hidden] {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .tabela-detalhamento {
+    min-width: 720px;
+  }
+}
 </style>
 </head>
 
@@ -241,34 +392,64 @@ footer {
     <div class="card"><small>Outras emissões fugitivas</small><strong>5,44 kg/h</strong></div>
     <div class="card"><small>Áreas expostas</small><strong>0,023 kg/h</strong></div>
   </div>
-
   <div class="painel">
     <h3>Composição das emissões da Sinterização</h3>
     <div id="grafico-sinter"></div>
   </div>
 
   <div class="painel">
-    <h3>Detalhamento das fontes emissoras</h3>
-    <div class="controles">
-      <input id="busca" type="search" placeholder="Pesquisar fonte ou equipamento" aria-label="Pesquisar fonte">
-      <select id="tipo" aria-label="Filtrar categoria">
-        <option value="todos">Todas as categorias</option>
-        <option value="Pontual">Fontes pontuais</option>
-        <option value="Movimentação">Movimentação de materiais</option>
-        <option value="Fugitiva">Emissões fugitivas</option>
-        <option value="Área exposta">Áreas expostas</option>
-      </select>
-    </div>
-    <div class="tabela-wrap">
-      <table>
-        <thead><tr>
-          <th>Fonte emissora</th><th>Categoria</th>
-          <th class="numero">MP (kg/h)</th><th>Participação na Sinterização</th>
-        </tr></thead>
-        <tbody id="tabela-fontes"></tbody>
-      </table>
-    </div>
+  <h3>Detalhamento das fontes emissoras</h3>
+
+  <p class="legenda">
+    Clique em uma tipologia e depois em uma rota para
+    visualizar as fontes, equipamentos e respectivas
+    emissões de material particulado.
+  </p>
+
+  <div class="controles">
+    <input
+      id="busca"
+      type="search"
+      placeholder="Pesquisar fonte, equipamento, tipologia ou rota"
+      aria-label="Pesquisar fontes emissoras"
+    >
+
+    <select id="tipo" aria-label="Filtrar categoria">
+      <option value="todos">Todas as categorias</option>
+      <option value="Pontual">Fontes pontuais</option>
+      <option value="Movimentação">Movimentação de materiais</option>
+      <option value="Fugitiva">Fontes fugitivas</option>
+      <option value="Área exposta">Áreas expostas</option>
+    </select>
+
+    <button type="button" id="expandir-fontes">
+      Expandir tudo
+    </button>
+
+    <button type="button" id="recolher-fontes">
+      Recolher tudo
+    </button>
   </div>
+
+  <p id="status-fontes"
+     class="hierarquia-status"
+     aria-live="polite"></p>
+
+  <div class="tabela-wrap">
+    <table class="tabela-detalhamento">
+      <thead>
+        <tr>
+          <th>Fonte emissora / Rota</th>
+          <th>Categoria</th>
+          <th class="numero">MP (kg/h)</th>
+          <th>Participação na Sinterização</th>
+        </tr>
+      </thead>
+
+      <tbody id="tabela-fontes"></tbody>
+    </table>
+  </div>
+</div>
 </section>
 
 <section id="historico" class="aba">
@@ -1968,7 +2149,205 @@ function tabelaFontes(lista) {
  table.append(tbody);wrap.append(table);
  return wrap;
 }
+function renderComparativoRotasDetalhado() {
 
+  const destino = document.getElementById(
+    "tabela-rotas-historico"
+  );
+
+  destino.replaceChildren();
+
+  dadosRotas.forEach(([nome, valor2019, valor2025], index) => {
+
+    const delta = valor2025 - valor2019;
+
+    const pct = valor2019 !== 0
+      ? delta / valor2019 * 100
+      : null;
+
+    // Linha principal da rota
+    const tr = el("tr");
+
+    tr.className = "rota-clicavel";
+    tr.tabIndex = 0;
+    tr.setAttribute("role", "button");
+    tr.setAttribute("aria-expanded", "false");
+    tr.setAttribute("aria-controls", "detalhe-rota-" + index);
+
+    const tdNome = el("td");
+
+    const indicador = el(
+      "span", "▶", "rota-indicador"
+    );
+
+    tdNome.append(
+      indicador,
+      document.createTextNode(nome)
+    );
+
+    tr.append(
+      tdNome,
+      el("td", formato(valor2019), "numero"),
+      el("td", formato(valor2025), "numero"),
+      el("td", sinalFormatado(delta), "numero"),
+      el("td", sinalFormatado(pct, "%"), "numero")
+    );
+
+    destino.append(tr);
+
+    // Linha de detalhamento
+    const detalhe = el("tr", undefined, "rota-detalhe");
+
+    detalhe.id = "detalhe-rota-" + index;
+    detalhe.hidden = true;
+
+    const tdDetalhe = el("td");
+    tdDetalhe.colSpan = 5;
+
+    const titulo = el(
+      "h4",
+      "Fontes emissoras | " + nome
+    );
+
+    tdDetalhe.append(titulo);
+
+    // Recupera as fontes individuais de 2025
+    const fontesRota = detalheAreas.filter(f =>
+      f.area === "Sinterizações" &&
+      f.tipo === "Movimentação de materiais" &&
+      normalizar(f.rota) === normalizar(nome)
+    );
+
+    if (fontesRota.length === 0) {
+
+      tdDetalhe.append(
+        el(
+          "p",
+          "Não há fontes individuais cadastradas para esta rota.",
+          "rota-aviso"
+        )
+      );
+
+    } else {
+
+      const aviso = el(
+        "p",
+        "Detalhamento individual de 2025. " +
+        "Os valores de 2019 por equipamento precisam " +
+        "ser vinculados às fontes correspondentes.",
+        "rota-aviso"
+      );
+
+      tdDetalhe.append(aviso);
+
+      const wrap = el("div", undefined, "tabela-wrap");
+
+      const tabela = el("table");
+
+      const thead = el("thead");
+      const cabecalho = el("tr");
+
+      [
+        "Fonte / Equipamento",
+        "2019 (kg/h)",
+        "2025 (kg/h)",
+        "Variação (kg/h)",
+        "Variação (%)"
+      ].forEach(texto => {
+        cabecalho.append(el("th", texto));
+      });
+
+      thead.append(cabecalho);
+      tabela.append(thead);
+
+      const tbody = el("tbody");
+
+      fontesRota.forEach(fonte => {
+
+        const linha = el("tr");
+
+        linha.append(
+          el("td", fonte.nome),
+          el("td", "Não disponível", "numero"),
+          el("td", formato(fonte.mp), "numero"),
+          el("td", "Não disponível", "numero"),
+          el("td", "Não disponível", "numero")
+        );
+
+        tbody.append(linha);
+
+      });
+
+      tabela.append(tbody);
+      wrap.append(tabela);
+      tdDetalhe.append(wrap);
+
+      // Total calculado apenas das fontes detalhadas
+      const totalDetalhado = fontesRota.reduce(
+        (soma, fonte) =>
+          soma + (Number.isFinite(fonte.mp) ? fonte.mp : 0),
+        0
+      );
+
+      const total = el(
+        "p",
+        "Subtotal das fontes detalhadas em 2025: " +
+        formato(totalDetalhado) + " kg/h"
+      );
+
+      total.style.fontWeight = "bold";
+      total.style.color = "#005C2B";
+
+      tdDetalhe.append(total);
+
+      if (Math.abs(totalDetalhado - valor2025) > 0.01) {
+        tdDetalhe.append(
+          el(
+            "p",
+            "Atenção: o subtotal das fontes cadastradas " +
+            "não coincide com o valor consolidado da rota. " +
+            "Verifique o escopo antes de utilizar o subtotal.",
+            "aviso"
+          )
+        );
+      }
+    }
+
+    detalhe.append(tdDetalhe);
+    destino.append(detalhe);
+
+    // Abrir e fechar ao clicar
+    function alternarDetalhe() {
+
+      const abrir = detalhe.hidden;
+
+      detalhe.hidden = !abrir;
+
+      indicador.textContent = abrir ? "▼" : "▶";
+
+      tr.setAttribute(
+        "aria-expanded",
+        String(abrir)
+      );
+    }
+
+    tr.addEventListener("click", alternarDetalhe);
+
+    tr.addEventListener("keydown", evento => {
+
+      if (
+        evento.key === "Enter" ||
+        evento.key === " "
+      ) {
+        evento.preventDefault();
+        alternarDetalhe();
+      }
+
+    });
+
+  });
+
+}
 function renderHierarquia() {
  const destino=document.getElementById("hierarquia-emissoes");
  const busca=normalizar(document.getElementById("busca-hierarquia").value);
@@ -2072,29 +2451,6 @@ function renderGrafico(id,dados,total) {
  });
 }
 
-function renderFontes() {
- const destino=document.getElementById("tabela-fontes");
- destino.replaceChildren();
- const busca=normalizar(document.getElementById("busca").value);
- const tipo=document.getElementById("tipo").value;
- const lista=fontes.filter(f=>
-  (tipo==="todos"||f[1]===tipo)&&normalizar(f[0]).includes(busca)
- ).sort((a,b)=>b[2]-a[2]);
-
- if(!lista.length){
-  const tr=el("tr"),td=el("td","Nenhuma fonte encontrada.");
-  td.colSpan=4;tr.append(td);destino.append(tr);return;
- }
- lista.forEach(f=>{
-  const tr=el("tr");
-  tr.append(el("td",f[0]),el("td",f[1]),el("td",formato(f[2]),"numero"));
-  const td=el("td");
-  td.append(criarBarra(f[2],TOTAL_SINTER));
-  td.append(el("small",percentual(f[2]/TOTAL_SINTER*100)));
-  tr.append(td);destino.append(tr);
- });
-}
-
 function sinalFormatado(valor,sufixo="") {
  if(!Number.isFinite(valor))return "Não disponível";
  return (valor>0?"+":"")+formato(valor)+sufixo;
@@ -2114,7 +2470,219 @@ function renderComparativo(id,dados) {
   destino.append(tr);
  });
 }
+function renderFontes() {
+  const destino = document.getElementById("tabela-fontes");
+  if (!destino) return;
 
+  const busca = normalizar(document.getElementById("busca").value);
+  const filtro = document.getElementById("tipo").value;
+
+  destino.replaceChildren();
+
+  const categorias = [
+    ["Fontes pontuais", "Pontual", 84.1941431395538],
+    ["Movimentação de materiais", "Movimentação", 68.0672818645274],
+    ["Fontes fugitivas", "Fugitiva", 5.43903686882223],
+    ["Áreas expostas", "Área exposta", 0.0233414574008455]
+  ];
+
+  const registros = registrosHierarquia.filter(
+    f => f.area === "Sinterizações"
+  );
+
+  const grupos = [];
+
+  categorias.forEach(([nome, filtroTipo, total]) => {
+    if (filtro !== "todos" && filtro !== filtroTipo) return;
+
+    const lista = registros.filter(f => f.tipo === nome);
+
+    const correspondeCategoria = normalizar(nome).includes(busca);
+
+    const filtrada = lista.filter(f =>
+      normalizar([f.nome, f.rota, f.controle].join(" "))
+        .includes(busca)
+    );
+
+    if (busca && !correspondeCategoria && !filtrada.length) return;
+
+    grupos.push({
+      nome,
+      filtroTipo,
+      total,
+      lista: !busca || correspondeCategoria ? lista : filtrada
+    });
+  });
+
+  const linha = (classe, nome, categoria, mp, nivel, participacao) => {
+    const tr = el("tr", undefined, classe);
+
+    const tdNome = el("td");
+    const indicador = el("span", "▶", "indicador");
+
+    tdNome.append(indicador, document.createTextNode(nome));
+
+    const tdParticipacao = el("td");
+
+    if (Number.isFinite(participacao)) {
+      tdParticipacao.append(
+        criarBarra(participacao, TOTAL_SINTER)
+      );
+      tdParticipacao.append(
+        el("small", percentual(participacao / TOTAL_SINTER * 100))
+      );
+    }
+
+    tr.append(
+      tdNome,
+      el("td", categoria),
+      el("td", formato(mp), "numero"),
+      tdParticipacao
+    );
+
+    tr.tabIndex = 0;
+    tr.setAttribute("role", "button");
+    tr.setAttribute("aria-expanded", "false");
+    tr.dataset.nivel = nivel;
+
+    return {tr, indicador};
+  };
+
+  function alternar(cabecalho, filhos) {
+    const abrir = cabecalho.tr.getAttribute("aria-expanded") !== "true";
+
+    cabecalho.tr.setAttribute("aria-expanded", String(abrir));
+    cabecalho.indicador.textContent = abrir ? "▼" : "▶";
+
+    filhos.forEach(filho => {
+      filho.hidden = !abrir;
+
+      if (!abrir) {
+        filho.querySelectorAll("tr[role='button']").forEach(tr => {
+          tr.setAttribute("aria-expanded", "false");
+          const indicador = tr.querySelector(".indicador");
+          if (indicador) indicador.textContent = "▶";
+        });
+      }
+    });
+  }
+
+  function ativar(cabecalho, filhos) {
+    cabecalho.tr.addEventListener("click", () => {
+      alternar(cabecalho, filhos);
+    });
+
+    cabecalho.tr.addEventListener("keydown", evento => {
+      if (evento.key === "Enter" || evento.key === " ") {
+        evento.preventDefault();
+        alternar(cabecalho, filhos);
+      }
+    });
+  }
+
+  const grupoPrincipal = linha(
+    "linha-grupo",
+    "Sinterizações - Total de emissões",
+    "Total da área",
+    TOTAL_SINTER,
+    "grupo",
+    TOTAL_SINTER
+);
+
+  destino.append(grupoPrincipal.tr);
+
+  const linhasCategorias = [];
+
+  grupos.forEach(grupo => {
+    const categoria = linha(
+      "linha-tipologia",
+      grupo.nome,
+      grupo.filtroTipo,
+      grupo.total,
+      "categoria",
+      grupo.total
+    );
+
+    categoria.tr.hidden = true;
+    destino.append(categoria.tr);
+    linhasCategorias.push(categoria.tr);
+
+    const rotas = new Map();
+
+    grupo.lista.forEach(fonte => {
+      const rota = fonte.rota || "Não aplicável";
+
+      if (!rotas.has(rota)) rotas.set(rota, []);
+      rotas.get(rota).push(fonte);
+    });
+
+    const linhasRotas = [];
+
+    [...rotas.entries()]
+  .sort((a,b) => somar(b[1]) - somar(a[1]))
+      .forEach(([nomeRota, fontesRota]) => {
+
+        const subtotal = somar(fontesRota);
+
+        const rota = linha(
+          "linha-rota",
+          nomeRota,
+          grupo.filtroTipo,
+          subtotal,
+          "rota",
+          subtotal
+        );
+
+        rota.tr.hidden = true;
+        destino.append(rota.tr);
+        linhasRotas.push(rota.tr);
+
+        const detalhe = el("tr", undefined, "fonte-detalhe");
+        detalhe.hidden = true;
+
+        const td = el("td");
+        td.colSpan = 4;
+
+        td.append(tabelaFontes(fontesRota));
+        detalhe.append(td);
+
+        destino.append(detalhe);
+
+        ativar(rota, [detalhe]);
+      });
+
+    ativar(categoria, linhasRotas);
+
+    // Quando a categoria fecha, as rotas e os detalhes
+    // também devem ser recolhidos.
+    categoria.tr.addEventListener("click", () => {
+      if (categoria.tr.getAttribute("aria-expanded") === "false") {
+        linhasRotas.forEach(tr => {
+          const proximo = tr.nextElementSibling;
+          if (proximo && proximo.classList.contains("fonte-detalhe")) {
+            proximo.hidden = true;
+          }
+        });
+      }
+    });
+  });
+
+  ativar(grupoPrincipal, linhasCategorias);
+
+  if (busca) {
+    grupoPrincipal.tr.click();
+
+    destino.querySelectorAll(".linha-tipologia:not([hidden])")
+      .forEach(tr => tr.click());
+
+    destino.querySelectorAll(".linha-rota:not([hidden])")
+      .forEach(tr => tr.click());
+  }
+
+  document.getElementById("status-fontes").textContent =
+    grupos.length + " tipologia(s) disponível(is). " +
+    "Os totais consolidados não são recalculados pela pesquisa.";
+}
 function desenharPareto(destinoId,resumoId,dados,titulo) {
  const destino=document.getElementById(destinoId);
  const resumo=document.getElementById(resumoId);
@@ -2201,16 +2769,177 @@ document.querySelectorAll("nav button").forEach(botao=>{
 
 document.getElementById("busca").addEventListener("input",renderFontes);
 document.getElementById("tipo").addEventListener("change",renderFontes);
+document.getElementById("expandir-fontes")
+  .addEventListener("click", () => {
+    document.querySelectorAll(
+      "#tabela-fontes tr[role='button']"
+    ).forEach(tr => {
+      if (tr.getAttribute("aria-expanded") !== "true") {
+        tr.click();
+      }
+    });
+  });
 
+document.getElementById("recolher-fontes")
+  .addEventListener("click", () => {
+    const linhas = [...document.querySelectorAll(
+      "#tabela-fontes tr[role='button']"
+    )].reverse();
+
+    linhas.forEach(tr => {
+      if (tr.getAttribute("aria-expanded") === "true") {
+        tr.click();
+      }
+    });
+  });
 document.getElementById("card-participacao").textContent=
  percentual(TOTAL_SINTER/TOTAL_MP*100);
+function renderHierarquiaSinter() {
 
+  const destino = document.getElementById("hierarquia-sinter");
+
+  if (!destino) return;
+
+  const busca = normalizar(
+    document.getElementById("busca-sinter-hierarquia").value
+  );
+
+  destino.replaceChildren();
+
+  const registros = registrosHierarquia.filter(
+    f => f.area === "Sinterizações"
+  );
+
+  const categorias = [
+    ["Fontes pontuais", 84.1941431395538],
+    ["Movimentação de materiais", 68.0672818645274],
+    ["Fontes fugitivas", 5.43903686882223],
+    ["Áreas expostas", 0.0233414574008455]
+  ];
+
+  let exibidas = 0;
+
+  categorias.forEach(([tipo, total]) => {
+
+    const lista = registros.filter(f => f.tipo === tipo);
+
+    const correspondeTipo = normalizar(tipo).includes(busca);
+
+    const filtrada = lista.filter(f =>
+      normalizar(
+        [f.nome, f.rota, f.controle].join(" ")
+      ).includes(busca)
+    );
+
+    if (busca && !correspondeTipo && !filtrada.length) {
+      return;
+    }
+
+    const blocoTipo = el(
+      "details",
+      undefined,
+      "hierarquia-categoria"
+    );
+
+    blocoTipo.append(resumoDetalhe(tipo, total));
+
+    const visiveis = (!busca || correspondeTipo)
+      ? lista
+      : filtrada;
+
+    const rotas = new Map();
+
+    visiveis.forEach(f => {
+
+      const rota = f.rota || "Não aplicável";
+
+      if (!rotas.has(rota)) {
+        rotas.set(rota, []);
+      }
+
+      rotas.get(rota).push(f);
+
+    });
+
+    [...rotas.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0], "pt-BR"))
+      .forEach(([rota, fontesRota]) => {
+
+        const blocoRota = el(
+          "details",
+          undefined,
+          "hierarquia-rota"
+        );
+
+        const subtotal = somar(fontesRota);
+
+        blocoRota.append(
+          resumoDetalhe(rota, subtotal)
+        );
+
+        const conteudo = el(
+          "div",
+          undefined,
+          "hierarquia-conteudo"
+        );
+
+        conteudo.append(
+          tabelaFontes(fontesRota)
+        );
+
+        blocoRota.append(conteudo);
+
+        if (busca) blocoRota.open = true;
+
+        blocoTipo.append(blocoRota);
+
+      });
+
+    if (busca) blocoTipo.open = true;
+
+    destino.append(blocoTipo);
+
+    exibidas++;
+
+  });
+
+  if (!exibidas) {
+    destino.append(
+      el("p", "Nenhuma fonte encontrada.", "hierarquia-vazio")
+    );
+  }
+
+  document.getElementById("status-sinter").textContent =
+    exibidas + " tipologia(s) exibida(s). " +
+    "Os totais consolidados não são alterados pela pesquisa.";
+document.getElementById("busca-sinter-hierarquia")
+  .addEventListener("input", renderHierarquiaSinter);
+
+document.getElementById("expandir-sinter")
+  .addEventListener("click", () => {
+
+    document.querySelectorAll(
+      "#hierarquia-sinter details"
+    ).forEach(d => d.open = true);
+
+  });
+
+document.getElementById("recolher-sinter")
+  .addEventListener("click", () => {
+
+    document.querySelectorAll(
+      "#hierarquia-sinter details"
+    ).forEach(d => d.open = false);
+
+  });
+
+}
 renderHierarquia();
 renderGrafico("grafico-tipologias",tipologias,TOTAL_MP);
 renderGrafico("grafico-sinter",composicaoSinter,TOTAL_SINTER);
 renderFontes();
 renderComparativo("tabela-historico",historico);
-renderComparativo("tabela-rotas-historico",dadosRotas);
+renderComparativoRotasDetalhado();
 
 desenharPareto("pareto-fontes","resumo-pareto-fontes",
  historico,"Fontes pontuais da Sinterização");
