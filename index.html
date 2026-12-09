@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>Inventário de Emissões Atmosféricas | Usiminas</title>
 
 <style>
@@ -17,1776 +16,2214 @@
   --texto:#24352B;
   --cinza:#65766C;
   --borda:#DCE8DF;
+  --azul:#1672B8;
+  --vermelho:#C0392B;
 }
-
-* {
-  box-sizing:border-box;
-}
-
+* {box-sizing:border-box}
 body {
   margin:0;
   background:var(--fundo);
   color:var(--texto);
   font-family:Arial,Helvetica,sans-serif;
 }
-
 header {
-  background:linear-gradient(
-    120deg,
-    var(--verde-escuro),
-    var(--verde)
-  );
+  background:linear-gradient(120deg,var(--verde-escuro),var(--verde));
   color:white;
   padding:34px 5%;
 }
-
-header h1 {
-  margin:0 0 10px;
-  font-size:29px;
-}
-
-header p {
-  margin:0;
-  opacity:.92;
-  font-size:14px;
-}
-
+header h1 {margin:0 0 10px;font-size:29px}
+header p {margin:0;opacity:.92;font-size:14px}
 nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  padding:16px 5%;
-  background:white;
+  display:flex;flex-wrap:wrap;gap:10px;
+  padding:16px 5%;background:white;
   border-bottom:1px solid var(--borda);
 }
-
 button {
-  cursor:pointer;
-  border:0;
-  border-radius:8px;
-  padding:11px 16px;
-  font-weight:bold;
-  font-family:inherit;
+  cursor:pointer;border:0;border-radius:8px;
+  padding:11px 16px;font-weight:bold;font-family:inherit;
 }
-
-nav button {
-  background:var(--verde-claro);
-  color:var(--verde-escuro);
-}
-
-nav button.ativo,
-nav button:hover {
-  background:var(--verde);
-  color:white;
-}
-
-main {
-  padding:26px 5%;
-  max-width:1450px;
-  margin:auto;
-}
-
-.aba {
-  display:none;
-}
-
-.aba.ativa {
-  display:block;
-}
-
-h2 {
-  color:var(--verde-escuro);
-  margin-bottom:22px;
-}
-
-h3 {
-  color:var(--verde-escuro);
-  margin-top:0;
-}
-
+nav button {background:var(--verde-claro);color:var(--verde-escuro)}
+nav button.ativo,nav button:hover {background:var(--verde);color:white}
+main {padding:26px 5%;max-width:1450px;margin:auto}
+.aba {display:none}
+.aba.ativa {display:block}
+h2,h3 {color:var(--verde-escuro)}
+h2 {margin-bottom:22px}
+h3 {margin-top:0}
 .cards {
   display:grid;
-  grid-template-columns:
-    repeat(auto-fit,minmax(190px,1fr));
-  gap:16px;
-  margin-bottom:24px;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;margin-bottom:24px;
 }
-
-.card,
-.painel {
-  background:white;
-  padding:21px;
-  border-radius:12px;
+.card,.painel {
+  background:white;padding:21px;border-radius:12px;
   box-shadow:0 3px 12px #005C2B12;
 }
-
-.card {
-  border-top:4px solid var(--verde);
-}
-
-.card small {
-  color:var(--cinza);
-  font-size:13px;
-}
-
+.card {border-top:4px solid var(--verde)}
+.card small {color:var(--cinza);font-size:13px}
 .card strong {
-  display:block;
-  color:var(--verde-escuro);
-  font-size:27px;
-  margin-top:12px;
+  display:block;color:var(--verde-escuro);
+  font-size:27px;margin-top:12px;
 }
-
-.card span {
-  display:block;
-  color:var(--cinza);
-  font-size:12px;
-  margin-top:8px;
-}
-
-.painel {
-  margin-bottom:22px;
-}
-
+.card span {display:block;color:var(--cinza);font-size:12px;margin-top:8px}
+.painel {margin-bottom:22px}
 .aviso {
-  padding:15px;
-  background:#FFF5DA;
-  border-left:4px solid #D49A19;
-  border-radius:7px;
-  margin:16px 0;
-  line-height:1.6;
+  padding:15px;background:#FFF5DA;
+  border-left:4px solid #D49A19;border-radius:7px;
+  margin:16px 0;line-height:1.6;
 }
-
 .destaque {
-  padding:16px;
-  background:var(--verde-claro);
+  padding:16px;background:var(--verde-claro);
   border-left:4px solid var(--verde);
-  border-radius:7px;
-  margin:16px 0;
-  line-height:1.6;
+  border-radius:7px;margin:16px 0;line-height:1.6;
 }
-
 .controles {
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  margin-bottom:18px;
+  display:flex;flex-wrap:wrap;gap:12px;
+  margin-bottom:18px;align-items:center;
 }
-
-input,
-select {
-  padding:11px;
-  border:1px solid var(--borda);
-  border-radius:7px;
-  background:white;
-  color:var(--texto);
-  max-width:100%;
+input,select {
+  padding:11px;border:1px solid var(--borda);
+  border-radius:7px;background:white;color:var(--texto);max-width:100%;
 }
-
-input {
-  min-width:200px;
-  flex:1;
+input {min-width:200px;flex:1}
+button:focus-visible,input:focus-visible,
+select:focus-visible,summary:focus-visible {
+  outline:3px solid var(--verde-medio);outline-offset:2px;
 }
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline:3px solid var(--verde-medio);
-  outline-offset:2px;
-}
-
-.tabela-wrap {
-  overflow-x:auto;
-}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  font-size:13px;
-}
-
+.tabela-wrap {overflow-x:auto}
+table {width:100%;border-collapse:collapse;font-size:13px}
 th {
-  background:var(--verde-escuro);
-  color:white;
-  text-align:left;
-  padding:13px;
+  background:var(--verde-escuro);color:white;
+  text-align:left;padding:13px;
 }
-
-td {
-  padding:12px;
-  border-bottom:1px solid var(--borda);
-}
-
-tr:hover td {
-  background:#F0F8F2;
-}
-
-.numero {
-  text-align:right;
-  white-space:nowrap;
-}
-.aumento {
-  color:#C0392B;
-  font-weight:bold;
-}
-
-.reducao {
-  color:#00843D;
-  font-weight:bold;
-}
-
-.sem-variacao {
-  color:#65766C;
-}
-
+td {padding:12px;border-bottom:1px solid var(--borda)}
+tr:hover td {background:#F0F8F2}
+.numero {text-align:right;white-space:nowrap}
+.aumento {color:var(--vermelho);font-weight:bold}
+.reducao {color:var(--verde);font-weight:bold}
+.sem-variacao {color:var(--cinza)}
 .barra {
-  height:13px;
-  background:#E1EDE5;
-  border-radius:20px;
-  overflow:hidden;
-  min-width:90px;
+  height:13px;background:#E1EDE5;border-radius:20px;
+  overflow:hidden;min-width:90px;
 }
-
 .barra span {
-  display:block;
-  height:100%;
-  background:linear-gradient(
-    90deg,
-    var(--verde),
-    var(--verde-medio)
-  );
+  display:block;height:100%;
+  background:linear-gradient(90deg,var(--verde),var(--verde-medio));
 }
-
-.grafico-item {
-  margin-bottom:17px;
-}
-
-.grafico-item p {
-  margin:0 0 7px;
-  font-size:13px;
-}
-
-.grafico-item strong {
-  color:var(--verde-escuro);
-}
-
-.legenda {
-  font-size:12px;
-  color:var(--cinza);
-  line-height:1.6;
-}
-
+.grafico-item {margin-bottom:17px}
+.grafico-item p {margin:0 0 7px;font-size:13px}
+.legenda {font-size:12px;color:var(--cinza);line-height:1.6}
 .grid-dois {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
 }
-
 .badge {
-  display:inline-block;
-  background:var(--verde-claro);
+  display:inline-block;background:var(--verde-claro);
+  color:var(--verde-escuro);padding:5px 9px;
+  border-radius:20px;font-size:12px;font-weight:bold;
+}
+.hierarquia-area {
+  margin-bottom:14px;border:1px solid var(--borda);
+  border-radius:10px;overflow:hidden;background:white;
+}
+.hierarquia-area > summary {
+  padding:18px;cursor:pointer;background:var(--verde-claro);
+  color:var(--verde-escuro);font-weight:bold;
+}
+.hierarquia-categoria {
+  margin:12px 16px;border:1px solid var(--borda);
+  border-radius:8px;
+}
+.hierarquia-categoria > summary {
+  padding:14px;cursor:pointer;font-weight:bold;
   color:var(--verde-escuro);
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:12px;
+}
+.hierarquia-categoria > summary:hover {background:#F0F8F2}
+.hierarquia-rota {
+  margin:10px 14px;border-left:3px solid var(--verde-medio);
+  background:#F7FAF8;border-radius:6px;
+}
+.hierarquia-rota > summary {
+  padding:12px;cursor:pointer;color:var(--verde-escuro);
   font-weight:bold;
 }
-
-footer {
-  text-align:center;
-  padding:28px;
-  background:var(--verde-escuro);
-  color:white;
-  font-size:12px;
-  line-height:1.8;
+.hierarquia-conteudo {padding:14px}
+.hierarquia-total {float:right;font-weight:bold;margin-left:12px}
+.hierarquia-tabela th,.hierarquia-tabela td {padding:12px}
+.hierarquia-tabela th:last-child,
+.hierarquia-tabela td:last-child {text-align:right;white-space:nowrap}
+.hierarquia-vazio {
+  padding:14px;color:var(--cinza);font-size:13px;
 }
-
+.hierarquia-status {
+  font-size:12px;color:var(--cinza);margin:12px 0;
+}
+.pareto-bloco {
+  background:white;padding:22px;border-radius:12px;
+  margin:24px 0;box-shadow:0 3px 12px #005C2B12;
+}
+.pareto-descricao {font-size:13px;color:var(--cinza);line-height:1.6}
+.pareto-legenda {display:flex;flex-wrap:wrap;gap:16px;margin:18px 0;font-size:12px}
+.pareto-legenda span {display:flex;align-items:center;gap:7px}
+.pareto-cor {width:17px;height:10px;border-radius:3px;display:inline-block}
+.pareto-2019 {background:var(--azul)}
+.pareto-2025 {background:var(--verde-medio)}
+.pareto-scroll {width:100%;overflow-x:auto;padding-bottom:10px}
+.pareto-scroll svg {display:block;max-width:none}
+.pareto-resumo {
+  background:var(--verde-claro);border-left:4px solid var(--verde);
+  padding:14px;margin-top:18px;border-radius:7px;
+  font-size:13px;line-height:1.7;
+}
+footer {
+  text-align:center;padding:28px;background:var(--verde-escuro);
+  color:white;font-size:12px;line-height:1.8;
+}
 @media(max-width:700px) {
-  header h1 {
-    font-size:23px;
-  }
-
-  main {
-    padding:16px;
-  }
-
-  .grid-dois {
-    grid-template-columns:1fr;
-  }
-
-  .card strong {
-    font-size:23px;
-  }
+  header h1 {font-size:23px}
+  main {padding:16px}
+  .grid-dois {grid-template-columns:1fr}
+  .card strong {font-size:23px}
+  .hierarquia-total {float:none;display:block;margin:7px 0 0}
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <h1>Inventário de Emissões Atmosféricas</h1>
-  <p>
-    USIMINAS | Material Particulado (MP)
-    | Inventário 2019 x Inventário 2025
-  </p>
+  <p>USIMINAS | Material Particulado (MP) | Inventário 2019 × Inventário 2025</p>
 </header>
 
 <nav aria-label="Navegação principal">
-  <button class="ativo" data-aba="geral">
-    Visão geral
-  </button>
-
-  <button data-aba="sinter">
-    Inventário 2025 - Sinterização
-  </button>
-
-  <button data-aba="historico">
-    Comparativo 2019 × 2025
-  </button>
-
-  <button data-aba="metodo">
-    Metodologia
-  </button>
+  <button type="button" class="ativo" data-aba="geral">Visão geral</button>
+  <button type="button" data-aba="sinter">Inventário 2025 - Sinterização</button>
+  <button type="button" data-aba="historico">Comparativo 2019 × 2025</button>
+  <button type="button" data-aba="metodo">Metodologia</button>
 </nav>
 
 <main>
 <section id="geral" class="aba ativa">
+  <h2>Visão Geral | Inventário 2025</h2>
+  <div class="cards">
+    <div class="card"><small>Emissão total de MP</small><strong id="card-total">373,21 kg/h</strong></div>
+    <div class="card"><small>Emissões da Sinterização</small><strong>157,72 kg/h</strong></div>
+    <div class="card"><small>Participação da Sinterização</small><strong id="card-participacao"></strong></div>
+    <div class="card"><small>Áreas inventariadas</small><strong>14</strong></div>
+  </div>
 
-<h2>Visão Geral | Inventário 2025</h2>
+  <div class="painel">
+    <h3>Distribuição das emissões de MP por área</h3>
+    <p class="legenda">Taxas estimadas em kg/h. Abra uma área, depois a tipologia e a rota para consultar as fontes individuais.</p>
+    <div class="controles">
+      <input id="busca-hierarquia" type="search"
+        placeholder="Pesquisar área, tipologia, rota ou fonte"
+        aria-label="Pesquisar emissões">
+      <button type="button" id="expandir-hierarquia">Expandir tudo</button>
+      <button type="button" id="recolher-hierarquia">Recolher tudo</button>
+    </div>
+    <p id="status-hierarquia" class="hierarquia-status" aria-live="polite"></p>
+    <div id="hierarquia-emissoes"></div>
+  </div>
 
-
-<div class="painel">
-  <h3>Distribuição das emissões de MP por área</h3>
-
-  <p class="legenda">
-    Taxas estimadas em kg/h.
-    As barras representam a contribuição relativa
-    de cada área em relação à maior emissão.
-  </p>
-
-  <div id="grafico-areas"></div>
-</div>
-
-<div class="painel">
-
-  <h3>Distribuição por tipologia de emissão</h3>
-
-  <div id="grafico-tipologias"></div>
-
-  <p class="legenda">
-    Classificação conforme o inventário revisado de 2025.
-  </p>
-
-</div>
-
+  <div class="painel">
+    <h3>Distribuição por tipologia de emissão</h3>
+    <div id="grafico-tipologias"></div>
+    <p class="legenda">Classificação conforme o inventário revisado de 2025.</p>
+  </div>
 </section>
-
 
 <section id="sinter" class="aba">
-
-<h2>Rota de Sinterização | Inventário 2025</h2>
-
-<div class="cards">
-
-  <div class="card">
-    <small>Emissão total da Sinterização</small>
-    <strong>157,72 kg/h</strong>
+  <h2>Rota de Sinterização | Inventário 2025</h2>
+  <div class="cards">
+    <div class="card"><small>Emissão total da Sinterização</small><strong>157,72 kg/h</strong></div>
+    <div class="card"><small>Fontes pontuais</small><strong>84,19 kg/h</strong></div>
+    <div class="card"><small>Movimentação de materiais</small><strong>68,07 kg/h</strong></div>
+    <div class="card"><small>Outras emissões fugitivas</small><strong>5,44 kg/h</strong></div>
+    <div class="card"><small>Áreas expostas</small><strong>0,023 kg/h</strong></div>
   </div>
 
-  <div class="card">
-    <small>Fontes pontuais</small>
-    <strong>84,19 kg/h</strong>
+  <div class="painel">
+    <h3>Composição das emissões da Sinterização</h3>
+    <div id="grafico-sinter"></div>
   </div>
 
-  <div class="card">
-    <small>Movimentação de materiais</small>
-    <strong>68,07 kg/h</strong>
+  <div class="painel">
+    <h3>Detalhamento das fontes emissoras</h3>
+    <div class="controles">
+      <input id="busca" type="search" placeholder="Pesquisar fonte ou equipamento" aria-label="Pesquisar fonte">
+      <select id="tipo" aria-label="Filtrar categoria">
+        <option value="todos">Todas as categorias</option>
+        <option value="Pontual">Fontes pontuais</option>
+        <option value="Movimentação">Movimentação de materiais</option>
+        <option value="Fugitiva">Emissões fugitivas</option>
+        <option value="Área exposta">Áreas expostas</option>
+      </select>
+    </div>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr>
+          <th>Fonte emissora</th><th>Categoria</th>
+          <th class="numero">MP (kg/h)</th><th>Participação na Sinterização</th>
+        </tr></thead>
+        <tbody id="tabela-fontes"></tbody>
+      </table>
+    </div>
   </div>
-
-  <div class="card">
-    <small>Outras emissões fugitivas</small>
-    <strong>5,44 kg/h</strong>
-  </div>
-
-  <div class="card">
-    <small>Áreas expostas</small>
-    <strong>0,023 kg/h</strong>
-  </div>
-
-</div>
-
-<div class="painel">
-
-  <h3>Composição das emissões da Sinterização</h3>
-
-  <div id="grafico-sinter"></div>
-
-</div>
-
-<div class="painel">
-
-  <h3>Detalhamento das fontes emissoras</h3>
-
-  <div class="controles">
-
-    <input
-      id="busca"
-      type="search"
-      aria-label="Pesquisar fonte ou equipamento"
-      placeholder="Pesquisar fonte ou equipamento"
-    >
-
-    <select id="tipo" aria-label="Filtrar categoria">
-      <option value="todos">
-        Todas as categorias
-      </option>
-
-      <option value="Pontual">
-        Fontes pontuais
-      </option>
-
-      <option value="Movimentação">
-        Movimentação de materiais
-      </option>
-
-      <option value="Fugitiva">
-        Emissões fugitivas
-      </option>
-
-      <option value="Área exposta">
-        Áreas expostas
-      </option>
-    </select>
-
-  </div>
-
-  <div class="tabela-wrap">
-
-    <table>
-
-      <thead>
-        <tr>
-          <th>Fonte emissora</th>
-          <th>Categoria</th>
-          <th class="numero">MP (kg/h)</th>
-          <th>Participação na Sinterização</th>
-        </tr>
-      </thead>
-
-      <tbody id="tabela-fontes"></tbody>
-
-    </table>
-
-  </div>
-
-</div>
-
 </section>
+
 <section id="historico" class="aba">
-
-<h2>Comparativo Histórico | 2019 × 2025</h2>
-
-</div>
-
-<div class="painel">
-
-  <h3>Comparativo das fontes da Sinterização</h3>
-
-  <p class="legenda">
-    Valores em kg/h.
-    A variação percentual é calculada tomando
-    o valor de 2019 como referência.
-  </p>
-
-  <div class="tabela-wrap">
-
-    <table>
-
-      <thead>
-        <tr>
-          <th>Fonte ou sistema</th>
-          <th class="numero">2019</th>
-          <th class="numero">2025</th>
-          <th class="numero">Variação (kg/h)</th>
+  <h2>Comparativo Histórico | 2019 × 2025</h2>
+  <div class="painel">
+    <h3>Comparativo das fontes da Sinterização</h3>
+    <p class="legenda">Valores em kg/h. A variação percentual utiliza 2019 como referência.</p>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr>
+          <th>Fonte ou sistema</th><th class="numero">2019</th>
+          <th class="numero">2025</th><th class="numero">Variação (kg/h)</th>
           <th class="numero">Variação (%)</th>
-                  </tr>
-      </thead>
-
-      <tbody id="tabela-historico"></tbody>
-
-    </table>
-
+        </tr></thead>
+        <tbody id="tabela-historico"></tbody>
+      </table>
+    </div>
   </div>
 
-</div>
-
-<!-- =====================================================
-     GRÁFICOS DE PARETO | SINterização 2019 x 2025
-     Inserir dentro da seção id="historico"
-===================================================== -->
-
-<style>
-.pareto-bloco {
-  background: #FFFFFF;
-  padding: 22px;
-  border-radius: 12px;
-  margin: 24px 0;
-  box-shadow: 0 3px 12px #005C2B;
-}
-
-.pareto-bloco h3 {
-  color: #005C2B;
-  margin: 0 0 10px;
-}
-
-.pareto-descricao {
-  font-size: 13px;
-  color: #65766C;
-  line-height: 1.6;
-}
-
-.pareto-legenda {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 18px 0;
-  font-size: 12px;
-}
-
-.pareto-legenda span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.pareto-cor {
-  width: 17px;
-  height: 10px;
-  border-radius: 3px;
-  display: inline-block;
-}
-
-.pareto-2019 {
-  background: #1672B8;
-}
-
-.pareto-2025 {
-  background: #23A45A;
-}
-
-.pareto-linha-2019 {
-  background: #E69A23;
-}
-
-.pareto-linha-2025 {
-  background: #1672B8;
-}
-
-.pareto-scroll {
-  width: 100%;
-  overflow-x: auto;
-  padding-bottom: 10px;
-}
-
-.pareto-scroll svg {
-  display: block;
-  max-width: none;
-}
-
-.pareto-resumo {
-  background: #E4F3EA;
-  border-left: 4px solid #00843D;
-  padding: 14px;
-  margin-top: 18px;
-  border-radius: 7px;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.pareto-resumo strong {
-  color: #1672B8;
-}
-</style>
-
-
-<!-- GRÁFICO 1 -->
-
-<div class="pareto-bloco">
-
-  <h3>
-   Fontes pontuais - Sinterização
-  </h3>
-
-  <p class="pareto-descricao">
-    Comparação das cargas de material particulado
-    por sistema de despoeiramento.
-    Barras: emissão em kg/h.
-    Linhas: participação percentual acumulada.
-    Ordenação decrescente pela emissão de 2025.
-  </p>
-
-  <div class="pareto-legenda">
-    <span>
-      <i class="pareto-cor pareto-2019"></i>
-      Emissão 2019
-    </span>
-
-    <span>
-      <i class="pareto-cor pareto-2025"></i>
-      Emissão 2025
-    </span>
-
-      </div>
-
-  <div class="pareto-scroll">
-    <div id="pareto-fontes"></div>
+  <div class="pareto-bloco">
+    <h3>Fontes pontuais - Sinterização</h3>
+    <p class="pareto-descricao">Comparação das cargas de MP por sistema de despoeiramento. Ordenação decrescente pela emissão de 2025.</p>
+    <div class="pareto-legenda">
+      <span><i class="pareto-cor pareto-2019"></i>Emissão 2019</span>
+      <span><i class="pareto-cor pareto-2025"></i>Emissão 2025</span>
+    </div>
+    <div class="pareto-scroll"><div id="pareto-fontes"></div></div>
+    <div id="resumo-pareto-fontes" class="pareto-resumo"></div>
   </div>
 
-  <div id="resumo-pareto-fontes"
-       class="pareto-resumo"></div>
-
-</div>
-
-<div class="painel">
-
-  <h3>Comparativo das Rotas de Sinterização | 2019 × 2025</h3>
-
-  <p class="legenda">
-    Comparação das cargas de material particulado (MP)
-    em kg/h por rota operacional.
-  </p>
-
-  <div class="tabela-wrap">
-
-    <table>
-
-      <thead>
-        <tr>
-          <th>Fonte / Rota</th>
-          <th class="numero">2019 (kg/h)</th>
+  <div class="painel">
+    <h3>Comparativo das Rotas de Sinterização | 2019 × 2025</h3>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr>
+          <th>Fonte / Rota</th><th class="numero">2019 (kg/h)</th>
           <th class="numero">2025 (kg/h)</th>
           <th class="numero">Variação (kg/h)</th>
           <th class="numero">Variação (%)</th>
-        </tr>
-      </thead>
-
-      <tbody>
-
-        <tr>
-          <td>Sínter MS3 → Silos AF3</td>
-          <td class="numero">6,36</td>
-          <td class="numero">24,04</td>
-          <td class="numero" style="color:#C0392B;font-weight:bold;">
-            +17,68
-          </td>
-          <td class="numero" style="color:#C0392B;">
-            +278,0%
-          </td>
-        </tr>
-
-        <tr>
-          <td>Sínter MS1 e 2 → Silos AF3</td>
-          <td class="numero">5,85</td>
-          <td class="numero">10,54</td>
-          <td class="numero" style="color:#C0392B;font-weight:bold;">
-            +4,69
-          </td>
-          <td class="numero" style="color:#C0392B;">
-            +80,2%
-          </td>
-        </tr>
-
-        <tr>
-          <td>Sínter MS3 → Silos AF2</td>
-          <td class="numero">3,41</td>
-          <td class="numero">7,09</td>
-          <td class="numero" style="color:#C0392B;font-weight:bold;">
-            +3,68
-          </td>
-          <td class="numero" style="color:#C0392B;">
-            +107,9%
-          </td>
-        </tr>
-
-        <tr>
-          <td>Alimentação MS3</td>
-          <td class="numero">7,55</td>
-          <td class="numero">5,03</td>
-          <td class="numero" style="color:#00843D;font-weight:bold;">
-            -2,52
-          </td>
-          <td class="numero" style="color:#00843D;">
-            -33,4%
-          </td>
-        </tr>
-
-        <tr>
-          <td>Alimentação MS2</td>
-          <td class="numero">11,15</td>
-          <td class="numero">4,44</td>
-          <td class="numero" style="color:#00843D;font-weight:bold;">
-            -6,71
-          </td>
-          <td class="numero" style="color:#00843D;">
-            -60,2%
-          </td>
-        </tr>
-
-        <tr style="background:#E4F3EA;font-weight:bold;">
-          <td>TOTAL</td>
-          <td class="numero">34,32</td>
-          <td class="numero">51,14</td>
-          <td class="numero" style="color:#C0392B;">
-            +16,82
-          </td>
-          <td class="numero" style="color:#C0392B;">
-            +49,0%
-          </td>
-        </tr>
-
-      </tbody>
-
-    </table>
-
+        </tr></thead>
+        <tbody id="tabela-rotas-historico"></tbody>
+      </table>
+    </div>
+    <div id="resumo-rotas" class="destaque"></div>
   </div>
 
-  <div class="destaque">
-    <strong>Resultado do comparativo:</strong>
-    As cinco rotas analisadas apresentam aumento líquido
-    de 16,82 kg/h nas cargas estimadas de material
-    particulado, equivalente a 49,0%.
+  <div class="pareto-bloco">
+    <h3>Movimentação de materiais - Sinterização</h3>
+    <p class="pareto-descricao">Comparação das cinco rotas operacionais entre 2019 e 2025.</p>
+    <div class="pareto-legenda">
+      <span><i class="pareto-cor pareto-2019"></i>Emissão 2019</span>
+      <span><i class="pareto-cor pareto-2025"></i>Emissão 2025</span>
+    </div>
+    <div class="pareto-scroll"><div id="pareto-rotas"></div></div>
+    <div id="resumo-pareto-rotas" class="pareto-resumo"></div>
   </div>
-
-</div>
-
-<!-- GRÁFICO 2 -->
-
-<div class="pareto-bloco">
-
-  <h3>
-    Movimentação de materiais - Sinterização
-  </h3>
-
-  <p class="pareto-descricao">
-    Comparação das cinco rotas operacionais
-    entre 2019 e 2025.
-    Barras: emissão em kg/h.
-    Ordenação decrescente pela emissão de 2025.
-  </p>
-
-  <div class="pareto-legenda">
-    <span>
-      <i class="pareto-cor pareto-2019"></i>
-      Emissão 2019
-    </span>
-
-    <span>
-      <i class="pareto-cor pareto-2025"></i>
-      Emissão 2025
-    </span>
-
-    
-  </div>
-
-  <div class="pareto-scroll">
-    <div id="pareto-rotas"></div>
-  </div>
-
-  <div id="resumo-pareto-rotas"
-       class="pareto-resumo"></div>
-
-</div>
-
-
-<script>
-(function () {
-
-  "use strict";
-
-  const NS = "http://www.w3.org/2000/svg";
-
-  const cores = {
-    ano2019: "#1672B8",
-    ano2025: "#23A45A",
-    grade: "#DCE8DF",
-    texto: "#24352B"
-  };
-
-  const numeroBR = valor =>
-    valor.toLocaleString("pt-BR", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
-
-  function svgElemento(tipo, atributos, texto) {
-
-    const elemento =
-      document.createElementNS(NS, tipo);
-
-    Object.entries(atributos || {})
-      .forEach(([chave, valor]) => {
-        elemento.setAttribute(chave, valor);
-      });
-
-    if (texto !== undefined) {
-      elemento.textContent = texto;
-    }
-
-    return elemento;
-  }
-
-  function adicionar(pai, tipo, atributos, texto) {
-
-    const elemento =
-      svgElemento(tipo, atributos, texto);
-
-    pai.appendChild(elemento);
-
-    return elemento;
-  }
-
-  function desenharPareto(
-    destinoId,
-    resumoId,
-    dados,
-    titulo
-  ) {
-
-    const destino =
-      document.getElementById(destinoId);
-
-    const resumo =
-      document.getElementById(resumoId);
-
-    if (!destino || !resumo) return;
-
-    destino.replaceChildren();
-
-    const lista = dados
-      .map(item => ({
-        nome: item[0],
-        v2019: item[1],
-        v2025: item[2]
-      }))
-      .sort((a, b) => b.v2025 - a.v2025);
-
-    const total2019 =
-      lista.reduce((s, d) => s + d.v2019, 0);
-
-    const total2025 =
-      lista.reduce((s, d) => s + d.v2025, 0);
-
-    const maior =
-      Math.max(
-        ...lista.flatMap(d => [d.v2019, d.v2025])
-      );
-
-    const larguraGrupo = 125;
-
-    const margem = {
-      esquerda: 65,
-      direita: 65,
-      superior: 65,
-      inferior: 125
-    };
-
-    const larguraGrafico =
-      lista.length * larguraGrupo;
-
-    const largura =
-      margem.esquerda +
-      larguraGrafico +
-      margem.direita;
-
-    const alturaGrafico = 340;
-
-    const altura =
-      margem.superior +
-      alturaGrafico +
-      margem.inferior;
-
-    const svg = svgElemento("svg", {
-      width: largura,
-      height: altura,
-      viewBox: `0 0 ${largura} ${altura}`,
-      role: "img",
-      "aria-label": titulo +
-        ": comparação de emissões de 2019 e 2025"
-    });
-
-    destino.appendChild(svg);
-
-    const topo = margem.superior;
-
-    const base = topo + alturaGrafico;
-
-    const escalaMax =
-      Math.ceil(maior / 10) * 10 || 10;
-
-    function posY(valor) {
-      return base -
-        (valor / escalaMax) * alturaGrafico;
-    }
-
-    function posPercentual(valor) {
-      return base -
-        (valor / 100) * alturaGrafico;
-    }
-
-    // Eixos e linhas de grade
-
-    for (let i = 0; i <= 5; i++) {
-
-      const valor = escalaMax * i / 5;
-
-      const y = posY(valor);
-
-      adicionar(svg, "line", {
-        x1: margem.esquerda,
-        y1: y,
-        x2: largura - margem.direita,
-        y2: y,
-        stroke: cores.grade,
-        "stroke-width": 1
-      });
-
-      adicionar(svg, "text", {
-        x: margem.esquerda - 10,
-        y: y + 4,
-        "text-anchor": "end",
-        "font-size": 11,
-        fill: cores.texto
-      }, numeroBR(valor));
-
-      
-    }
-
-    adicionar(svg, "text", {
-      x: margem.esquerda,
-      y: 25,
-      "font-size": 12,
-      "font-weight": "bold",
-      fill: cores.texto
-    }, "Emissão de MP (kg/h)");
-
-    adicionar(svg, "text", {
-      x: largura - margem.direita,
-      y: 25,
-      "text-anchor": "end",
-      "font-size": 12,
-      "font-weight": "bold",
-      fill: cores.texto
-    });
-
-
-
-    let acumulado2019 = 0;
-    let acumulado2025 = 0;
-
-    const pontos2019 = [];
-    const pontos2025 = [];
-
-    lista.forEach((item, indice) => {
-
-      const centro =
-        margem.esquerda +
-        indice * larguraGrupo +
-        larguraGrupo / 2;
-
-      const larguraBarra = 30;
-
-      const x2019 = centro - 34;
-      const x2025 = centro + 4;
-
-      const y2019 = posY(item.v2019);
-      const y2025 = posY(item.v2025);
-
-      // Barras 2019
-
-      const barra2019 = adicionar(svg, "rect", {
-        x: x2019,
-        y: y2019,
-        width: larguraBarra,
-        height: base - y2019,
-        rx: 3,
-        fill: cores.ano2019
-      });
-
-      adicionar(
-        barra2019,
-        "title",
-        {},
-        `${item.nome}\n2019: ${numeroBR(item.v2019)} kg/h`
-      );
-
-      // Barras 2025
-
-      const barra2025 = adicionar(svg, "rect", {
-        x: x2025,
-        y: y2025,
-        width: larguraBarra,
-        height: base - y2025,
-        rx: 3,
-        fill: cores.ano2025
-      });
-
-      adicionar(
-        barra2025,
-        "title",
-        {},
-        `${item.nome}\n2025: ${numeroBR(item.v2025)} kg/h`
-      );
-
-      // Valores acima das barras
-
-      adicionar(svg, "text", {
-        x: x2019 + larguraBarra / 2,
-        y: y2019 - 7,
-        "text-anchor": "middle",
-        "font-size": 10,
-        fill: cores.ano2019
-      }, numeroBR(item.v2019));
-
-      adicionar(svg, "text", {
-        x: x2025 + larguraBarra / 2,
-        y: y2025 - 7,
-        "text-anchor": "middle",
-        "font-size": 10,
-        fill: cores.ano2025
-      }, numeroBR(item.v2025));
-
-      acumulado2019 += item.v2019;
-      acumulado2025 += item.v2025;
-
-      const p2019 =
-        total2019 > 0
-          ? acumulado2019 / total2019 * 100
-          : 0;
-
-      const p2025 =
-        total2025 > 0
-          ? acumulado2025 / total2025 * 100
-          : 0;
-
-      pontos2019.push({
-        x: centro,
-        y: posPercentual(p2019),
-        percentual: p2019
-      });
-
-      pontos2025.push({
-        x: centro,
-        y: posPercentual(p2025),
-        percentual: p2025
-      });
-
-      // Identificação das fontes
-
-      const texto = adicionar(svg, "text", {
-        x: centro,
-        y: base + 22,
-        "text-anchor": "middle",
-        "font-size": 10,
-        fill: cores.texto
-      });
-
-      const palavras = item.nome.split(" ");
-
-      const linhas = [];
-      let linha = "";
-
-      palavras.forEach(palavra => {
-
-        if ((linha + " " + palavra).length > 19) {
-          if (linha) linhas.push(linha);
-          linha = palavra;
-        } else {
-          linha += (linha ? " " : "") + palavra;
-        }
-
-      });
-
-      if (linha) linhas.push(linha);
-
-      linhas.slice(0, 5).forEach((parte, i) => {
-
-        adicionar(texto, "tspan", {
-          x: centro,
-          dy: i === 0 ? 0 : 13
-        }, parte);
-
-      });
-
-      adicionar(
-        texto,
-        "title",
-        {},
-        item.nome
-      );
-
-    });
-
-  }
-
-
-  // ===============================================
-  // DADOS DO GRÁFICO 1
-  // Utiliza o array "historico" do seu HTML
-  // ===============================================
-
-  const dadosFontes = [
-    [
-      "MS3 Primário PE",
-      58.0041108710082,
-      24.409807486446
-    ],
-    [
-      "MS2 Primário PE",
-      20.6188953917288,
-      17.3401558629824
-    ],
-    [
-      "MS1 Primário PE",
-      23.1222998756501,
-      4.04165164669259
-    ],
-    [
-      "MS2 Secundário PE",
-      26.6114659842298,
-      8.93759513795419
-    ],
-    [
-      "MS3 Secundário PE",
-      16.3942344838813,
-      5.15850332408739
-    ],
-    [
-      "MS2 Sec. FM10",
-      9.24932795761325,
-      3.6970957909597
-    ],
-    [
-      "MS2 Sec. FM8",
-      4.04107632574058,
-      4.41858347740686
-    ],
-    [
-      "MS3 Sec. FM8",
-      2.95633411643836,
-      8.40973616257558
-    ],
-    [
-      "Coque-Buncker",
-      7.35514564006849,
-      1.0754314515
-    ]
-  ];
-
-
-  // ===============================================
-  // DADOS DO GRÁFICO 2
-  // Mesmos valores da tabela de rotas
-  // ===============================================
-
-  const dadosRotas = [
-    [
-      "Sínter MS3 → Silos AF3",
-      6.36,
-      24.04
-    ],
-    [
-      "Sínter MS1 e 2 → Silos AF3",
-      5.85,
-      10.54
-    ],
-    [
-      "Sínter MS3 → Silos AF2",
-      3.41,
-      7.09
-    ],
-    [
-      "Alimentação MS3",
-      7.55,
-      5.03
-    ],
-    [
-      "Alimentação MS2",
-      11.15,
-      4.44
-    ]
-  ];
-
-
-  // Renderização
-
-  desenharPareto(
-    "pareto-fontes",
-    "resumo-pareto-fontes",
-    dadosFontes,
-    "Fontes pontuais da Sinterização"
-  );
-
-  desenharPareto(
-    "pareto-rotas",
-    "resumo-pareto-rotas",
-    dadosRotas,
-    "Rotas de Sinterização"
-  );
-
-})();
-</script>
-
-<!-- FIM DOS GRÁFICOS DE PARETO -->
-  
-
-
 </section>
-
 
 <section id="metodo" class="aba">
-
-<h2>Metodologia e Rastreabilidade</h2>
-
-<div class="painel">
-
-  <h3>Critérios gerais</h3>
-
-  <ul>
-    <li>
-      Poluente principal: material particulado total (MP).
-    </li>
-
-    <li>
-      Unidade principal: quilogramas por hora (kg/h).
-    </li>
-
-    <li>
-      Ano-base principal: 2025.
-    </li>
-
-    <li>
-      Histórico de referência: inventário de 2019.
-    </li>
-
-    <li>
-      Fontes pontuais, fugitivas, movimentações
-      de materiais e áreas expostas
-      apresentadas separadamente.
-    </li>
-
-    <li>
-      Comparações históricas condicionadas
-      à equivalência das fontes e metodologias.
-    </li>
-  </ul>
-
-</div>
-
-<div class="painel">
-
-  <h3>Fórmulas utilizadas no dashboard</h3>
-
-  <p>
-    <strong>Participação percentual:</strong>
-  </p>
-
-  <p>
-    Participação (%) =
-    (Emissão da fonte / Emissão total) × 100
-  </p>
-
-  <p>
-    <strong>Diferença absoluta:</strong>
-  </p>
-
-  <p>
-    Diferença (kg/h) =
-    Emissão 2025 - Emissão 2019
-  </p>
-
-  <p>
-    <strong>Variação percentual:</strong>
-  </p>
-
-  <p>
-    Variação (%) =
-    [(Emissão 2025 - Emissão 2019)
-    / Emissão 2019] × 100
-  </p>
-
-  <p class="legenda">
-    A variação percentual somente é calculada
-    quando existe valor histórico diferente de zero.
-  </p>
-
-</div>
-
-<div class="painel">
-
-  <h3>Fontes dos dados</h3>
-
-  <p>
-    <strong>Inventário 2025:</strong><br>
-    Resumo - Inventário de Emissões Atmosféricas -
-    Usiminas_2025_rev.xlsx
-  </p>
-
-  <p>
-    <strong>Histórico 2019:</strong><br>
-    Planilha bruta do Inventário -
-    Usiminas - Projetos Capex_atualizado.xlsx
-  </p>
-
-  <p class="legenda">
-    Os dados apresentados são estimativas
-    de inventário e devem ser interpretados
-    considerando as premissas de cada estudo.
-  </p>
-
-</div>
-
+  <h2>Metodologia e Rastreabilidade</h2>
+  <div class="painel">
+    <h3>Critérios gerais</h3>
+    <ul>
+      <li>Poluente principal: material particulado total (MP).</li>
+      <li>Unidade principal: quilogramas por hora (kg/h).</li>
+      <li>Ano-base principal: 2025.</li>
+      <li>Histórico de referência: inventário de 2019.</li>
+      <li>Fontes pontuais, fugitivas, movimentações e áreas expostas separadas.</li>
+      <li>Comparações históricas dependem da equivalência das fontes e metodologias.</li>
+    </ul>
+  </div>
+  <div class="painel">
+    <h3>Fórmulas utilizadas</h3>
+    <p><strong>Participação (%):</strong> (Emissão da fonte / Emissão total) × 100</p>
+    <p><strong>Diferença (kg/h):</strong> Emissão 2025 − Emissão 2019</p>
+    <p><strong>Variação (%):</strong> [(Emissão 2025 − Emissão 2019) / Emissão 2019] × 100</p>
+    <p class="legenda">A variação percentual não é calculada quando 2019 é zero.</p>
+  </div>
+  <div class="painel">
+    <h3>Fontes dos dados</h3>
+    <p><strong>Inventário 2025:</strong> Resumo - Inventário de Emissões Atmosféricas - Usiminas_2025_rev.xlsx</p>
+    <p><strong>Histórico 2019:</strong> Planilha bruta do Inventário - Usiminas - Projetos Capex_atualizado.xlsx</p>
+    <div class="aviso">
+      Totais consolidados e detalhamentos devem ser diferenciados.
+      Não somar uma linha agregada com suas fontes individuais.
+      Valores apresentados como inferiores a 0,01 não devem ser convertidos automaticamente em zero.
+    </div>
+  </div>
 </section>
-
 </main>
+
+<footer>
+  USIMINAS | Inventário de Emissões Atmosféricas<br>
+  Material Particulado | 2019 e 2025<br>
+  Análise técnica de emissões atmosféricas
+</footer>
 <script>
+"use strict";
 
 const TOTAL_MP = 373.214863076944;
 const TOTAL_SINTER = 157.723803330304;
 
 const areas = [
-  ["Sinterizações",157.723803330304],
-  ["Altos-Fornos",85.15106564899],
-  ["Aciarias",70.7712741133078],
-  ["Vias de tráfego",13.5309468838337],
-  ["Coquerias",11.7224353230415],
-  ["Laminação a Quente",8.51830848566601],
-  ["Laminação a Frio",7.80540717965276],
-  ["Energia e Utilidades",7.39287562164353],
-  ["Transportes",4.29840472603277],
-  ["Revestidos",3.79589269684352],
-  ["Oficinas de Manutenção",2.27677250313333],
-  ["Usiroll",0.211984514],
-  ["Máquinas e equipamentos",0.0156920504942466],
-  ["Carboquímica",0]
+ ["Sinterizações",157.723803330304],
+ ["Altos-Fornos",85.15106564899],
+ ["Aciarias",70.7712741133078],
+ ["Vias de tráfego",13.5309468838337],
+ ["Coquerias",11.7224353230415],
+ ["Laminação a Quente",8.51830848566601],
+ ["Laminação a Frio",7.80540717965276],
+ ["Energia e Utilidades",7.39287562164353],
+ ["Transportes",4.29840472603277],
+ ["Revestidos",3.79589269684352],
+ ["Oficinas de Manutenção",2.27677250313333],
+ ["Usiroll",0.211984514],
+ ["Máquinas e equipamentos",0.0156920504942466],
+ ["Carboquímica",0]
 ];
 
 const tipologias = [
-  ["Fontes pontuais",163.602071605239],
-  ["Emissões fugitivas",99.4312211305044],
-  ["Movimentação de materiais",96.5976103035898],
-  ["Vias de tráfego",13.5309468838337],
-  ["Áreas expostas",0.0373211032824779],
-  ["Máquinas e equipamentos",0.0156920504942466]
+ ["Fontes pontuais",163.602071605239],
+ ["Emissões fugitivas",99.4312211305044],
+ ["Movimentação de materiais",96.5976103035898],
+ ["Vias de tráfego",13.5309468838337],
+ ["Áreas expostas",0.0373211032824779],
+ ["Máquinas e equipamentos",0.0156920504942466]
 ];
 
 const composicaoSinter = [
-  ["Fontes pontuais",84.1941431395538],
-  ["Movimentação de materiais",68.0672818645274],
-  ["Outras fugitivas",5.43903686882223],
-  ["Áreas expostas",0.0233414574008455]
+ ["Fontes pontuais",84.1941431395538],
+ ["Movimentação de materiais",68.0672818645274],
+ ["Outras fugitivas",5.43903686882223],
+ ["Áreas expostas",0.0233414574008455]
 ];
 
 const fontes = [
-  ["Máquina de Sínter 3 - Despoeiramento Primário (PE)",
-   "Pontual",24.409807486446],
-
-  ["Máquina de Sínter 2 - Despoeiramento Primário (PE)",
-   "Pontual",17.3401558629824],
-
-  ["Máquina de Sínter 2 - Despoeiramento Secundário (PE)",
-   "Pontual",8.93759513795419],
-
-  ["Máquina de Sínter 3 - Despoeiramento Secundário (FM 8 câmaras)",
-   "Pontual",8.40973616257558],
-
-  ["Máquina de Sínter 3 - Despoeiramento Secundário (PE)",
-   "Pontual",5.15850332408739],
-
-  ["Máquina de Sínter 2 - Despoeiramento Secundário (FM 8 câmaras)",
-   "Pontual",4.41858347740686],
-
-  ["Transporte de Coque para Altos Fornos - Despoeiramento",
-   "Pontual",4.32396108],
-
-  ["Máquina de Sínter 1 - Despoeiramento Primário (PE)",
-   "Pontual",4.04165164669259],
-
-  ["Máquina de Sínter 2 - Despoeiramento Secundário (FM 10 câmaras)",
-   "Pontual",3.6970957909597],
-
-  ["Sinterização 2 - Filtro de Mangas 3 Câmaras - EG08B",
-   "Pontual",2.38162171894903],
-
-  ["Coque-Buncker - Despoeiramento a Úmido",
-   "Pontual",1.0754314515],
-
-  ["Transferências - Movimentação de materiais nas Sinterizações",
-   "Movimentação",68.0672818645274],
-
-  ["Outras emissões fugitivas da Sinterização",
-   "Fugitiva",5.43903686882223],
-
-  ["Pilhas de minério e matérias-primas",
-   "Área exposta",0.0233414574008455]
+ ["Máquina de Sínter 3 - Despoeiramento Primário (PE)","Pontual",24.409807486446],
+ ["Máquina de Sínter 2 - Despoeiramento Primário (PE)","Pontual",17.3401558629824],
+ ["Máquina de Sínter 2 - Despoeiramento Secundário (PE)","Pontual",8.93759513795419],
+ ["Máquina de Sínter 3 - Despoeiramento Secundário (FM 8 câmaras)","Pontual",8.40973616257558],
+ ["Máquina de Sínter 3 - Despoeiramento Secundário (PE)","Pontual",5.15850332408739],
+ ["Máquina de Sínter 2 - Despoeiramento Secundário (FM 8 câmaras)","Pontual",4.41858347740686],
+ ["Transporte de Coque para Altos Fornos - Despoeiramento","Pontual",4.32396108],
+ ["Máquina de Sínter 1 - Despoeiramento Primário (PE)","Pontual",4.04165164669259],
+ ["Máquina de Sínter 2 - Despoeiramento Secundário (FM 10 câmaras)","Pontual",3.6970957909597],
+ ["Sinterização 2 - Filtro de Mangas 3 Câmaras - EG08B","Pontual",2.38162171894903],
+ ["Coque-Buncker - Despoeiramento a Úmido","Pontual",1.0754314515],
+ ["Transferências - Movimentação de materiais nas Sinterizações","Movimentação",68.0672818645274],
+ ["Outras emissões fugitivas da Sinterização","Fugitiva",5.43903686882223],
+ ["Pilhas de minério e matérias-primas","Área exposta",0.0233414574008455]
 ];
 
 const historico = [
-  [
-    "Máquina de Sínter 3 - Desp. Primário (PE)",
-    58.0041108710082,
-    24.409807486446
-    
-  ],
-  [
-    "Máquina de Sínter 2 - Desp. Primário (PE)",
-    20.6188953917288,
-    17.3401558629824
-    
-  ],
-  [
-    "Máquina de Sínter 1 - Desp. Primário (PE)",
-    23.1222998756501,
-    4.04165164669259
-  
-  ],
-  [
-    "Máquina de Sínter 2 - Desp. Secundário (PE)",
-    26.6114659842298,
-    8.93759513795419
-    
-  ],
-  [
-    "Máquina de Sínter 3 - Desp. Secundário (PE)",
-    16.3942344838813,
-    5.15850332408739
-   
-  ],
-  [
-    "Máquina de Sínter 2 - Desp. Secundário (FM 10 câmaras)",
-    9.24932795761325,
-    3.6970957909597
-    
-  ],
-  [
-    "Máquina de Sínter 2 - Desp. Secundário (FM 8 câmaras)",
-    4.04107632574058,
-    4.41858347740686
-    
-  ],
-  [
-    "Máquina de Sínter 3 - Desp. Secundário (FM 8 câmaras)",
-    2.95633411643836,
-    8.40973616257558
-    
-  ],
-  [
-    "Coque-Buncker - Desp. a Úmido",
-   7.35514564006849,
-    1.0754314515
+ ["MS3 Primário PE",58.0041108710082,24.409807486446],
+ ["MS2 Primário PE",20.6188953917288,17.3401558629824],
+ ["MS1 Primário PE",23.1222998756501,4.04165164669259],
+ ["MS2 Secundário PE",26.6114659842298,8.93759513795419],
+ ["MS3 Secundário PE",16.3942344838813,5.15850332408739],
+ ["MS2 Secundário FM10",9.24932795761325,3.6970957909597],
+ ["MS2 Secundário FM8",4.04107632574058,4.41858347740686],
+ ["MS3 Secundário FM8",2.95633411643836,8.40973616257558],
+ ["Coque-Buncker",7.35514564006849,1.0754314515]
+];
 
-  ],
-  ];
+const dadosRotas = [
+ ["Sínter MS3 → Silos AF3",6.36,24.04],
+ ["Sínter MS1 e 2 → Silos AF3",5.85,10.54],
+ ["Sínter MS3 → Silos AF2",3.41,7.09],
+ ["Alimentação MS3",7.55,5.03],
+ ["Alimentação MS2",11.15,4.44]
+];
 
-const formato = numero => {
-  if(numero === null || !Number.isFinite(numero)) {
-    return "Não disponível";
-  }
+const totaisCategorias = {
+ "Sinterizações":{
+  "Fontes pontuais":84.1941431395538,
+  "Fontes fugitivas":5.43903686882223,
+  "Movimentação de materiais":68.0672818645274,
+  "Áreas expostas":0.0233414574008455
+ },
+ "Aciarias":{
+  "Fontes pontuais":18.8075793735102,
+  "Movimentação de materiais":11.4374473098479,
+  "Fontes fugitivas":40.5236174369497,
+  "Áreas expostas":0.00262983667570615
+ },
+ "Altos-Fornos":{
+  "Fontes pontuais":26.0024586475466,
+  "Movimentação de materiais":16.0692806412083,
+  "Fontes fugitivas":43.0793263602351
+ },
+ "Coquerias":{
+  "Fontes pontuais":4.59664944368923,
+  "Movimentação de materiais":0.770062633642642,
+  "Fontes fugitivas":6.35451376263931,
+  "Áreas expostas":0.00120948307031556
+ }
+};
 
-  return numero.toLocaleString("pt-BR",{
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
+/* Fontes adicionais do inventário revisado.
+   Estes registros são detalhamento, não acréscimos aos totais. */
+const fontesAdicionais = [
+ ["Aciarias","Fontes pontuais","Não aplicável",
+  "Aciaria 2 - Despoeiramento Secundário 1 (FM 6 câmaras)",
+  "Filtro de mangas",5.77691027346922],
+ ["Aciarias","Fontes pontuais","Não aplicável",
+  "Máquina de Escarfagem - Despoeiramento (PE)",
+  "Precipitador eletrostático",3.624432],
+ ["Aciarias","Fontes fugitivas","Outras fugitivas",
+  "Lanternim Aciaria 2","Não informado",28.0985951705533],
+ ["Aciarias","Fontes fugitivas","Outras fugitivas",
+  "Lanternim Aciaria 1","Não informado",10.135224719357],
+ ["Altos-Fornos","Fontes fugitivas","Outras fugitivas",
+  "Corrida do Gusa - AF3","Não informado",22.9003727957902],
+ ["Altos-Fornos","Fontes fugitivas","Outras fugitivas",
+  "Corrida do Gusa - AF2","Não informado",6.31899820284532],
+ ["Coquerias","Fontes fugitivas","Outras fugitivas",
+  "Desenfornamentos - Coqueria 2","Não informado",2.95822801468761],
+ ["Coquerias","Fontes fugitivas","Outras fugitivas",
+  "Vazamento de Portas - Coqueria 2 Bateria 3",
+  "Não informado",1.9051826145044]
+];
+const detalheAreas = [];
+
+function adicionarRota(tipo,rota,registros) {
+  registros.forEach(([nome,mp]) => {
+    detalheAreas.push({
+      area:"Sinterizações",
+      tipo,
+      rota,
+      nome,
+      controle:"Não informado",
+      mp
+    });
   });
-};
-
-const percentual = numero => {
-  if(!Number.isFinite(numero)) {
-    return "Não disponível";
-  }
-
-  return numero.toLocaleString("pt-BR",{
-    minimumFractionDigits:2,
-    maximumFractionDigits:2
-  }) + "%";
-};
-
-function criarBarra(valor,maximo) {
-
-  const largura = maximo > 0
-    ? Math.max(0,Math.min(100,valor/maximo*100))
-    : 0;
-
-  const div = document.createElement("div");
-  div.className = "barra";
-
-  const span = document.createElement("span");
-  span.style.width = largura + "%";
-
-  div.appendChild(span);
-
-  return div;
 }
 
-function criarCelula(linha,texto,classe) {
+adicionarRota("Movimentação de materiais","Virador de Vagões → Pátio A",[
+ ["0 - VV2/A1D (CAR DUMPER 2)",0.00102462733072594],
+ ["1- CT-A1D/CT-A101M",0.0652410033720825],
+ ["2-CT-A101M/CT-A115",0.0652410033720825],
+ ["3-CT-A115/CT-A116",0.0652410033720825],
+ ["4-CT-A116/Empilhadeira",0.0652410033720825],
+ ["5-Empilhadeira/Pátio A",0.0652410033720825]
+]);
 
-  const td = document.createElement("td");
+adicionarRota("Movimentação de materiais","Virador de Vagões → Pátio 4",[
+ ["0 - VV2/A1D (CAR DUMPER 2)",0.000578922069075902],
+ ["1- CT-A1D/CT-A101M",0.0383431033661277],
+ ["2-CT-A101M/CT-A115M",0.0383431861954891],
+ ["3-CT-A115M/CT-H4",0.0383432690248505],
+ ["3.1-CT-A115M/CT-A117",0.038343351854212],
+ ["4-CT A117/CT - A118",0.0383434346835734],
+ ["5-CT A118 /CT A119",0.0383435175129348],
+ ["6 - CT-H4/Empilhadeira",0.0383436003422962],
+ ["6.1-CT A119/Empilhadeira",0.0383436831716576],
+ ["7- Empilhadeira/Pátio 4",0.0383436831716576]
+]);
 
-  td.textContent = texto;
+adicionarRota("Movimentação de materiais","Alimentação MS1",[
+ ["0- Silo de Retorno/CT-C101",0.0161266609048873],
+ ["0- Silos MS1 e 2/CT-C101",0.114614693827242],
+ ["0 - Silo de pó do despoeiramento/CT-C101A",0.00135787221739125],
+ ["1-CT101A/CT-C101",0.00318750812872345],
+ ...[
+ "1-CT-C101/CT-C102","2-CT-C102/CT-C103",
+ "3-CT-C103/CT-C103.1","4-CT-C103.1/CT-104N",
+ "5-CT-104N/Misturador","6-Misturador/CT-C105",
+ "7-CT-C105/C117","8-CT-C117/C118",
+ "9-CT-C118/C119","10-CT-C119/C123",
+ "11-CT - C123/C124","12-CT - C124/Tremonha",
+ "13-Tremonha/MS1"
+ ].map(nome=>[nome,0.123045113686111])
+]);
 
-  if(classe) {
-    td.className = classe;
+adicionarRota("Movimentação de materiais","Alimentação MS2",[
+ ["0- Silo de Retorno MS1 e 2/CT-C101",0.0390732400723771],
+ ["0 - Silos MS1 e 2/CT-C101",0.411412734516489],
+ ["0 - Silo de pó do despoeiramento/CT-C101A",0.00487412131399965],
+ ["1-CT101A/CT-C101",0.0114416519535295],
+ ...[
+ "1-CT-C101/CT-C102","2-CT-C102/CT-C103",
+ "3-CT-C103/CT-C103.1","4-CT-C103.1/CT-104N",
+ "5-CT-104N/Misturador","6-Misturador/CT-C105",
+ "7-CT-C105/CT-C106","8-CT-C106/CT-C107",
+ "9-CT-C107/MS2"
+ ].map(nome=>[nome,0.441673968669302])
+]);
+
+adicionarRota("Movimentação de materiais","Alimentação MS3",[
+ ["0- Silo de Retorno MS3/CT-C203",0.0426012300298198],
+ ["0 - Silo de pó do despoeiramento/CT-C203",0.0053142140991205],
+ ["0 - Silo MS3 / CT-C201",0.698869373555621],
+ ["1 - CT-C201 / CT-C202",0.426769117295581],
+ ...[
+ "2 - CT-C202 / CT-C203","3 - CT-C203 / Misturador",
+ "4 - Misturador / CT-C204","5 - CT-C204 / CT-C205",
+ "6 - CT-C205 / CT-C206","7 - CT-C206 / CT-C207",
+ "8 - CT-C207/Tremonha","9 - Tremonha / MS3"
+ ].map(nome=>[nome,0.481553469909609])
+]);
+
+adicionarRota("Movimentação de materiais","Sinter MS3 → Silos AF3",[
+ ["0-Resfriador/CT-E201",13.0517379277658],
+ ["2-PVB1/CT-E202",0.176515785380253],
+ ["4-PVB2/CT-E205",0.253612152609966],
+ ["4-PVB2/CT-D201",0.253612152609966],
+ ["6-PVB3/CT-E206",0.40606730918425],
+ ...[
+ "7-CT-E206/CT-E207A","8-CT-E207A/CT-E207B",
+ "9-CT-E207B/CT-E208","10-CT-E208/CT-E209",
+ "11-CT-E209/CT-E210","12-CT-E210/CT-E211",
+ "14-CT-E212/CT-E8","16-CT-E9/CT-E10"
+ ].map(nome=>[nome,0.813381080839721]),
+ ["13-CT-E211/CT-E212",0.529059740487175],
+ ["15-CT E8/CT-E9",0.695669384812055],
+ ["17-CT-E10/Silos AF3",1.15842437342024]
+]);
+
+adicionarRota("Fontes fugitivas","Sinter MS3 → Silos AF3",[
+ ["1-CT-E201/PVB1 (peneiramento)",0.176515785380253],
+ ["2-PVB1/CT-Britador secundário",0.176515785380253],
+ ["3-CT-E202/PVB2 (peneiramento)",0.253612152609966],
+ ["5-CT-E205/PVB3 (peneiramento)",0.40606730918425]
+]);
+
+adicionarRota("Movimentação de materiais","Sinter MS3 → Silos AF2",[
+ ["0-Resfriador/CT-E201",3.82831235880531],
+ ["2-PVB1/CT-E202",0.0517752935613168],
+ ["4-PVB2/CT-E205",0.0743890617137262],
+ ["4-PVB2/D201",0.0743890617137262],
+ ["6-PVB3/CT-E206",0.11910693478987],
+ ...[
+ "7-CT-E206/CT-E207A","8-CT-E207A/CT-E207B",
+ "9-CT-E207B/CT-E208","10-CT-E208/CT-E209",
+ "11-CT-E209/CT-E210","12-CT-E210/CT-E211",
+ "14-CT-E212/CT-E213","15-CT-E213/CT-E6",
+ "16-CT-E6/CT-E7"
+ ].map(nome=>[nome,0.23857947971609]),
+ ["13-CT-E211/CT-E212",0.15518285413505],
+ ["17-CT-E7/Silos AF2",0.339786959411095]
+]);
+
+adicionarRota("Fontes fugitivas","Sinter MS3 → Silos AF2",[
+ ["1-CT-E201/PVB1 (peneiramento)",0.0517752935613168],
+ ["2-PVB1/CT-Britador secundário",0.0517752935613168],
+ ["3-CT-E202/PVB2 (peneiramento)",0.0743890617137262],
+ ["5-CT-E205/PVB3 (peneiramento)",0.11910693478987]
+]);
+
+adicionarRota("Movimentação de materiais","Sinter MS1 e 2 → Silos AF3",[
+ ["0-Resfriador/CT-E101",2.59510998830389],
+ ["2-PVB1/CT-E102",0.207000548370864],
+ ["4-PVB2/D101",0.297411670863808],
+ ["4-PVB2/CT-E103",0.297411670863808],
+ ["6-PVB3/CT-E106",0.476196253471302],
+ ["7-CT-E106/CT-E107",0.953854236920525],
+ ["8-CT-E107/CT-E108",0.953854236920525],
+ ["9-CT-E108/CT-E109",0.953854236920525],
+ ["10-CT-E109/CT-E113",0.15265383353347],
+ ["11-CT-E113/CT-E114",0.15265383353347],
+ ["12-CT-E114/CT-E115",0.953854236920525],
+ ["13-CT-E115/Silos AF3",1.35848745780779]
+]);
+
+adicionarRota("Fontes fugitivas","Sinter MS1 e 2 → Silos AF3",[
+ ["1-CT-E101/PVB1 (peneiramento)",0.207000548370864],
+ ["2-PVB1/CT-Britador secundário",0.207000548370864],
+ ["3-CT-E102/PVB2 (peneiramento)",0.297411670863808],
+ ["5-CT-E103/PVB3 (peneiramento)",0.476196253471302]
+]);
+
+adicionarRota("Movimentação de materiais","Sinter MS1 e 2 → Silos AF2",[
+ ["0-Resfriador/CT-E101",0.761193007066726],
+ ["2-PVB1/CT-E102",0.0607170295629211],
+ ["4-PVB2/CT-E103",0.0872362578472147],
+ ["6-PVB3/CT-E107",0.139677030941812],
+ ...[
+ "7-CT-E107/CT-E108","8-CT-E108/CT-E109",
+ "9-CT-E109/CT-E110","10-CT-E110/CT-E111",
+ "11-CT-E111/CT-E112","12-CT-E112/CT-E7"
+ ].map(nome=>[nome,0.279782813898926]),
+ ["13-CT-E7/Silos AF2",0.398469104481767]
+]);
+
+adicionarRota("Fontes fugitivas","Sinter MS1 e 2 → Silos AF2",[
+ ["1-CT-E101/PVB1 (peneiramento)",0.0607170295629211],
+ ["2-PVB1/CT-Britador secundário",0.0607170295629211],
+ ["3-CT-E102/PVB2 (peneiramento)",0.0872362578472147],
+ ["5-CT-E103/PVB3 (peneiramento)",0.139677030941812]
+]);
+
+adicionarRota("Áreas expostas","Pátio B",[
+ ["PB - Pilha de Blendado para MS1&2",0.00224247242748475]
+]);
+adicionarRota("Áreas expostas","Pátio C",[
+ ["PC - Pilha de Blendado para MS1&2",0.00224247242748475]
+]);
+adicionarRota("Áreas expostas","Pátio D",[
+ ["PD - Pilha de Blendado para MS3",0.0020963753199248]
+]);
+adicionarRota("Áreas expostas","Pátio E",[
+ ["PE - Pilha de Blendado para MS3",0.0020963753199248]
+]);
+/* =====================================================
+   INVENTÁRIO 2025
+   PARTE 1 - FONTES PONTUAIS DAS DEMAIS ÁREAS
+   ===================================================== */
+
+const novasFontesPontuais = [];
+
+function adicionarPontuais(area, registros) {
+  registros.forEach(([nome, mp]) => {
+    novasFontesPontuais.push({
+      area: area,
+      tipo: "Fontes pontuais",
+      rota: "Sistemas de emissão e despoeiramento",
+      nome: nome,
+      controle: identificarControle(nome),
+      mp: mp
+    });
+  });
+}
+
+function identificarControle(nome) {
+  const n = nome.toLowerCase();
+
+  if (n.includes("(pe)"))
+    return "Precipitador eletrostático";
+
+  if (n.includes("(fm") || n.includes("filtro de manga"))
+    return "Filtro de mangas";
+
+  if (n.includes("lavador de gás"))
+    return "Lavador de gases";
+
+  if (n.includes("flare"))
+    return "Flare";
+
+  return "Não informado";
+}
+
+
+/* ==========================
+   ACIARIAS
+   ========================== */
+
+adicionarPontuais("Aciarias", [
+
+["Aciaria 1 - Despoeiramento do Forno Panela (FM 6 câmaras)",3.846364533],
+
+["Aciaria 1 - Despoeiramento Secundário (FM 12 câmaras)",0.852330054438855],
+
+["Aciaria 2 - Despoeiramento do CAS-OB e Forno Panela (FM 8 câmaras)",0.808794158833169],
+
+["Aciaria 2 - Despoeiramento Secundário 1 (FM 6 câmaras)",5.77691027346922],
+
+["Aciaria 2 - Despoeiramento Secundário 2 (FM 6 câmaras)",1.51260947111146],
+
+["Dessulfuração de Gusa em Carro Torpedo - Despoeiramento (FM 8 câmaras)",0.0948730685684932],
+
+["Máquina de Escarfagem - Despoeiramento (PE)",3.624432],
+
+["Chaminé do Despoeiramento do Sistema de Abastecimento de Cal (FM 1 Câmara)",0.2295971205],
+
+["Flare - Aciaria 1",0.536033860333151],
+
+["Flare - Aciaria 2",1.52563483325589]
+
+]);
+
+
+/* ==========================
+   ALTOS-FORNOS
+   ========================== */
+
+adicionarPontuais("Altos-Fornos", [
+
+["Alto-Forno 2 - Despoeiramento da Área de Corrida (FM 8 Câmaras)",3.37081999881036],
+
+["Alto-Forno 2 - Despoeiramento da Área de Matéria-prima (FM 8 câmaras)",3.67077765420752],
+
+["Alto-Forno 3 - Despoeiramento da Área de Corrida (FM 8 Câmaras)",2.54347549432512],
+
+["Alto-Forno 3 - Granulação de Escória Sistema INBA (Lavador de Gás)",null],
+
+["Alto-Forno 3 - Regenerador de Ar",7.14206044028591],
+
+["Altos-Fornos 1 e 2 - Regenerador de Ar",4.33777721232877],
+
+["EG-11A - Sistema de Despoeiramento da Matéria Primas do AF3 - (Silos de Sínter, Minério e Coque)",4.93754784758888]
+
+]);
+
+
+/* ==========================
+   COQUERIAS
+   ========================== */
+
+adicionarPontuais("Coquerias", [
+
+["Britador de Carvão - Despoeiramento 1 C208 (FM 1 câmara)",0.0296694675079343],
+
+["Britador de Carvão - Despoeiramento 2 C08 (FM 1 câmara)",0.249643874922984],
+
+["Coqueria 2 - Desenfornamento (FM 8 câmaras)",0.274415068903008],
+
+["Coqueria 2 - Gás de Combustão da Bateria 3",1.49863274277882],
+
+["Moagem de Carvão - Planta 1 (FM 14 câmaras)",0.416610378],
+
+["Moagem de Carvão - Planta 2 (FM 14 câmaras)",0.76094070975],
+
+["Moagem de Carvão - Planta 3 (FM 14 câmaras)",0.4485888],
+
+["Torre de extinção - Bateria n.º 3 - Coqueria n.º 2",0.918148401826484]
+
+]);
+
+
+/* ==========================
+   ENERGIA E UTILIDADES
+   ========================== */
+
+adicionarPontuais("Energia e Utilidades", [
+
+["Caldeira 130 t/h 1",1.50157738131105],
+
+["Caldeira 130 t/h 2",1.52407422732562],
+
+["Caldeira 130 t/h 3",3.35281801376562],
+
+["Caldeira 140 t/h 1 e 2",1.01440599924123]
+
+]);
+
+
+/* ==========================
+   LAMINAÇÃO A QUENTE
+   ========================== */
+
+adicionarPontuais("Laminação a Quente", [
+
+["Chapas Grossas - Forno Contínuo 2",0.25637949852554],
+
+["Chapas Grossas - Forno de Tratamento Térmico 2",0.0435104263896439],
+
+["Tiras a Quente - Forno Contínuo 5",1.69761613982478],
+
+["Chapas Grossas - Jateador do Tratamento Térmico (FM 2 Câmaras)",0.28529439563476],
+
+["Tiras a Quente - Forno Contínuo 4",5.16544262339479],
+
+["Chapas Grossas - Forno Contínuo 1",1.02655497550685],
+
+["Chapas Grossas - Forno de Tratamento Térmico 1",0.0435104263896439]
+
+]);
+
+
+/* ==========================
+   LAMINAÇÃO A FRIO
+   ========================== */
+
+adicionarPontuais("Laminação a Frio", [
+
+["Decapagem 4 - Despoeiramento (FM 2 Câmaras)",0.492969336738699],
+
+["Decapagem 4 - Exaustor de Gás (Lavador de Gás)",null],
+
+["EGL - Limpeza Ácida (Lavador de Gás)",0.315633665228],
+
+["EGL - Limpeza Alcalina (Lavador de Gás)",0.021929738448],
+
+["EGL - Preparo da Solução de Zinco (Lavador de Gás)",0.8620677098625],
+
+["Ensacamento de Fe2O3 da Planta 3 - Despoeiramento (FM 1 Câmara)",0.4443094125],
+
+["Ensacamento de Fe2O3 das Plantas 1 e 2 - Despoeiramento (FM 1 Câmara)",0.211374945],
+
+["Fornos de Recozimento 6 e 7 (Lavador de Gás)",0.0765678062338832],
+
+["Regenerador de HCl - Planta 1 (Lavador de Gás)",0.79543296],
+
+["Regenerador de HCl - Planta 2 (Lavador de Gás)",0.15350463],
+
+["Regenerador de HCl - Planta 3 (Lavador de Gás)",0.4034331675],
+
+["TF2 - Filtro Lavador do Laminador (Lavador de Gás)",0.746977764673802],
+
+["TF2 - Forno de Recozimento Contínuo do CAPL (Lavador de Gás)",1.34262151406633],
+
+["LTF2 - Exaustor de Gás do PLTCM (Lavador de Gás)",0],
+
+["Decapagem 3 - Exaustor de Gás (Lavador de Gás)",null],
+
+["TF2 - Limpeza Eletrolítica do CAPL (Lavador de Gás)",0.103389324701547],
+
+["LTF2 - Despoeiramento do PLTCM (Filtro de Manga)",1.33953534],
+
+["LTF2 - Laminador de Encruamento",0.4956598647]
+
+]);
+
+
+/* ==========================
+   REVESTIDOS
+   ========================== */
+
+adicionarPontuais("Revestidos", [
+
+["CGL 1 - Forno de Recozimento Contínuo",0.899914796524607],
+
+["CGL 1 - Forno Galvaneeling",0.128014134979642],
+
+["CGL 1 - Limpeza Eletrolítica (lavador de gás)",0.106163369157534],
+
+["CGL 2 - Forno Galvaneeling",0.275827945205479],
+
+["CGL 2 - Forno de Recozimento Contínuo",1.73852856770548],
+
+["CGL 2 - Limpeza Alcalina (lavador de gás)",0.300056508593151],
+
+["CGL 01 - Exaustor da Cromatização (Lavador de Gás)",0.0112169159394216],
+
+["CGL 1 - Forno Secador da Cromatização",0.24275188887519],
+
+["CGL 2 - Pós-Tratamento (Lavador de Gás)",0.0934185698630137]
+
+]);
+
+
+/* ==========================
+   OFICINAS DE MANUTENÇÃO
+   ========================== */
+
+adicionarPontuais("Oficinas de Manutenção", [
+
+["Cabine de Pintura 1A - Sistema de Exaustão",0.162767865333333],
+
+["Cabine de Pintura 1B - Sistema de Exaustão",0.1118625816],
+
+["Cabine de Pintura 3A - Sistema de Exaustão",0.117923030133333],
+
+["Cabine de Pintura 3B - Sistema de Exaustão",0.246623613866667],
+
+["Cabine de Pintura 4A - Sistema de Exaustão",0.1171602432],
+
+["Cabine de Pintura 4B - Sistema de Exaustão",0.162897889],
+
+["Jateamento de Granalha YG-38 - Sistema de Exaustão",1.35753728]
+
+]);
+
+
+/* ==========================
+   USIROLL
+   ========================== */
+
+adicionarPontuais("Usiroll", [
+
+["Exaustão da Cromagem (Lavador de Gás) - USIROLL - Entrada",0.211984514],
+
+["Exaustão da Cromagem (Lavador de Gás) - USIROLL - Saída",0]
+
+]);
+
+
+/* ==========================
+   CARBOQUÍMICA
+   ========================== */
+
+adicionarPontuais("Carboquímica", [
+
+["Usina de Alcatrão - Forno 2F-1T",0],
+
+["Usina de Óleo Leve - Forno FU-151",0],
+
+["Tratamento de Vapores Orgânicos - Tratamento Primário de Gás I",0],
+
+["Tratamento de Vapores Orgânicos - Usina de Alcatrão",0],
+
+["Tratamento de Vapores Orgânicos - Usina de Óleo Leve",0],
+
+["Usina de Alcatrão - Forno 2F-1N",0],
+
+["Usina de Alcatrão - Forno 2F-2N",0]
+
+]);
+
+/* ============================================
+   ALTOS-FORNOS - MOVIMENTAÇÃO DE MATERIAIS
+   INVENTÁRIO 2025
+   ============================================ */
+
+function adicionarRotaAF(rota, registros) {
+  registros.forEach(([nome, mp]) => {
+    detalheAreas.push({
+      area: "Altos-Fornos",
+      tipo: "Movimentação de materiais",
+      rota: rota,
+      nome: nome,
+      controle: "Consultar inventário",
+      mp: mp
+    });
+  });
+}
+
+/* COQUE AF2 */
+
+adicionarRotaAF("Transporte de Coque para o Forno do AF2", [
+  ["0 - Depósito de coque/CT-K203", 0.0165723831884855],
+  ["1 - CT-K203/CT-K105", 0.0165723831884855],
+  ["2 - CT-K105/Silo de Coque AF2", 0.0693077610944582],
+  ["3 - Silos de Coque AF2/CT-C3", 0.0693077610944582],
+  ["4 - CT-C3/CT-C1", 0.0165723831884855],
+  ["5 - CT-C1/PV1", 0.0165723831884855],
+  ["6 - CT-C3/CT-C2", 0.0165723831884855],
+  ["7 - CT-C2/PV2", 0.0165723831884855],
+  ["9 - CT-C3/CT-C4", 0.0132579065507884],
+  ["10 - CT-C4/Balanças 1 e 2", 0.0132579065507884],
+  ["11 - Balanças 1 e 2/CT-M2", 0.0132579065507884],
+  ["12 - CT-M2/Tremonha", 0.0132579065507884],
+  ["13 - Tremonha/Skip 1e 2", 0.0132579065507884],
+  ["14 - Skip 1/Topo AF2", 0.0132579065507884],
+  ["15 - Skip 2/Topo AF2", 0.0132579065507884],
+  ["16 - Skip 1 e 2/Forno AF2", 0.0132579065507884]
+]);
+
+/* COQUE AF3 */
+
+adicionarRotaAF("Transporte de Coque para o Forno do AF3", [
+  ["0 - Depósito de Coque/CT-K208", 0.0592807868636872],
+  ["1 - CT-K208/CT-K210", 0.0592807868636872],
+  ["2 - CT-K210/CT-K211", 0.0592807868636872],
+  ["3 - CT-K211/Silos de Coque AF3", 0.247919600139019],
+  ["4 - Silos de Coque AF3/Peneiras 1 a 5", 0.247919600139019],
+  ["6 - CT-C1/CT-C2", 0.0474246294909498],
+  ["7 - CT-C2/Balanças de Coque 1 e 2", 0.0474246294909498],
+  ["8 - Balanças de Coque 1 e 2/CT-S1", 0.0474246294909498],
+  ["9 - CT-S1/Forno AF3", 0.0474246294909498]
+]);
+
+/* SINTER AF2 */
+
+adicionarRotaAF("Transporte de sinter / AF2", [
+  ["0 - Silos AF2/PV 6 a 10", 0.83435481814127],
+  ["2 - CT-M1/CT-M2", 0.409350084786374],
+  ["3 - CT-M2/Tremonha", 0.409350084786374],
+  ["4 - Tremonha/Skip 1 e 2", 0.409350084786374],
+  ["5 - Skip 1/Topo AF2", 0.409350084786374],
+  ["6 - Skip 2/Topo AF2", 0.409350084786374],
+  ["7 - Skip 1 e 2/Forno AF2", 0.409350084786374]
+]);
+
+/* SINTER AF3 */
+
+adicionarRotaAF("Transporte de sinter / AF3", [
+  ["0 - Silos AF3/Peneiras de 1 a 8", 2.84453811614967],
+  ["2 - Balanças de 1 a 8/CT-M1", 1.3955836218672],
+  ["3 - CT-M1/CT-M2", 1.3955836218672],
+  ["4 - CT-M2/Tremonhas 1 e 2", 1.3955836218672],
+  ["5 - Tremonhas 1 e 2/CT-S1", 1.3955836218672],
+  ["6 - CT-S1/Forno AF3", 1.3955836218672]
+]);
+
+/* BRIQUETE AF2 */
+
+adicionarRotaAF("Transporte de briquete / AF2", [
+  ["0 - Silos AF2/CT-M1", 0.00154143985417574],
+  ["1 - CT-M1/CT-M2", 0.0000173705543034327],
+  ["2 - CT-M2/Tremonha", 0.0000173705543034327],
+  ["3 - Tremonha/Skip 1 e 2", 0.0000173705543034327],
+  ["4 - Skip 1/Topo AF2", 0.0000173705543034327],
+  ["5 - Skip 2/Topo AF2", 0.0000173705543034327],
+  ["6 - Skip 1 e 2/Forno AF2", 0.0000173705543034327]
+]);
+
+/* BRIQUETE AF3 */
+
+adicionarRotaAF("Transporte de briquete / AF3", [
+  ["0 - Silos AF3/CT-M1", 0.0016586905834928],
+  ["1 - CT-M1/CT-M2", 0.0000186918579892052],
+  ["2 - CT-M2/Tremonhas 1 e 2", 0.0000186918579892052],
+  ["3 - Tremonhas 1 e 2/CT-S1", 0.0000186918579892052],
+  ["4 - CT-S1/Forno AF3", 0.0000186918579892052]
+]);
+
+/* MINÉRIO AF2 */
+
+adicionarRotaAF("Transporte de minério / AF2", [
+  ["0 - Silos AF2/CT-M1", 0.0335868562325349],
+  ["1 - CT-M1/CT-M2", 0.0248370926088204],
+  ["2 - CT-M2/Tremonha", 0.0248370926088204],
+  ["3 - Tremonha/Skip 1 e 2", 0.0248370926088204],
+  ["4 - Skip 1/Topo AF2", 0.0248370926088204],
+  ["5 - Skip 2/Topo AF2", 0.0248370926088204],
+  ["6 - Skip 1 e 2/Forno AF2", 0.0248370926088204]
+]);
+
+/* MINÉRIO AF3 */
+
+adicionarRotaAF("Transporte de minério / AF3", [
+  ["0 - Silos AF3/CT-M1", 0.138201006459799],
+  ["1 - CT-M1/CT-M2", 0.102198049508106],
+  ["2 - CT-M2/Tremonhas 1 e 2", 0.102198049508106],
+  ["3 - Tremonhas 1 e 2/CT-S1", 0.102198049508106],
+  ["4 - CT-S1/Forno AF3", 0.102198049508106]
+]);
+
+/* PELOTA AF2 */
+
+adicionarRotaAF("Transporte de pelota / AF2", [
+  ["0 - Silos AF2/CT-M1", 0.0255506605772918],
+  ["1 - CT-M1/CT-M2", 0.00028793153092811],
+  ["2 - CT-M2/Tremonha", 0.00028793153092811],
+  ["3 - Tremonha/Skip 1 e 2", 0.00028793153092811],
+  ["4 - Skip 1/Topo AF2", 0.00028793153092811],
+  ["5 - Skip 2/Topo AF2", 0.00028793153092811],
+  ["6 - Skip 1 e 2/Forno AF2", 0.00028793153092811]
+]);
+
+/* PELOTA AF3 */
+
+adicionarRotaAF("Transporte de pelota / AF3", [
+  ["0 - Silos AF3/CT-M1", 0.130967814486182],
+  ["1 - CT-M1/CT-M2", 0.00147588212888828],
+  ["2 - CT-M2/Tremonhas 1 e 2", 0.00147588212888828],
+  ["3 - Tremonhas 1 e 2/CT-S1", 0.00147588212888828],
+  ["4 - CT-S1/Forno AF3", 0.00147588212888828]
+]);
+
+/* RETORNO DE FINOS */
+
+adicionarRotaAF("Retorno de finos (coque) / AF2", [
+  ["1 - CT-C5/CT-C6", 0.00227613397366943],
+  ["2 - CT-C6/CT-C7", 0.00227613397366943],
+  ["3 - CT-C7/B208", 0.00227613397366943]
+]);
+
+adicionarRotaAF("Retorno de finos (coque) / AF3", [
+  ["1 - CT-C3/B209", 0.00814191968841542]
+]);
+
+adicionarRotaAF("Retorno de finos (sinter) / AF2", [
+  ["1 - CT-M3/CT-F100", 0.102337521196594]
+]);
+
+adicionarRotaAF("Retorno de finos (sinter) / AF3", [
+  ["1 - CT-M3/CT-F114", 0.3488959054668]
+]);
+
+/* PÓ DO BALÃO */
+
+adicionarRotaAF("Pó do Balão - Sinter", [
+  ["0 - Transferência Balão AF2/Caminhão", 0.156991119079616],
+  ["1 - Transferência Balão AF3/Caminhão", 0.228549738613875]
+]);
+const registrosHierarquia = [];
+
+fontes.filter(f=>f[1]==="Pontual").forEach(f=>{
+ registrosHierarquia.push({
+  area:"Sinterizações",
+  tipo:"Fontes pontuais",
+  rota:"Sistemas de despoeiramento",
+  nome:f[0],
+  controle:f[0].includes("(PE)")?"Precipitador eletrostático":
+           f[0].includes("FM")?"Filtro de mangas":"Consultar inventário",
+  mp:f[2]
+ });
+});
+
+detalheAreas.forEach(f=>registrosHierarquia.push({...f}));
+
+fontesAdicionais
+  .filter(([area]) => area !== "Aciarias")
+  .forEach(([area,tipo,rota,nome,controle,mp]) => {
+    registrosHierarquia.push({
+      area,
+      tipo,
+      rota,
+      nome,
+      controle,
+      mp
+    });
+   });/* =====================================================
+   ACIARIAS - INVENTÁRIO 2025
+   DETALHAMENTO POR TIPO, ROTA E FONTE
+   ===================================================== */
+
+function adicionarFonteAciaria(tipo, rota, nome, mp) {
+  registrosHierarquia.push({
+    area: "Aciarias",
+    tipo: tipo,
+    rota: rota,
+    nome: nome,
+    controle: "Não informado",
+    mp: mp
+  });
+}
+
+/* ==========================
+   MOVIMENTAÇÃO DE MATERIAIS
+   ========================== */
+
+const movimentacaoAciaria = [
+
+  // ACIARIA 1 - CAL MICRO
+
+  [
+    "Recebimento/Abastecimento de Cal Micro - Aciaria 1",
+    "0 - Recebimento de Cal Micro - Silo - AC1",
+    0.0122540888447774
+  ],
+  [
+    "Recebimento/Abastecimento de Cal Micro - Aciaria 1",
+    "1 - Silo - AC1/Silo Subterrâneo - AC1",
+    0.0122540888447774
+  ],
+  [
+    "Recebimento/Abastecimento de Cal Micro - Aciaria 1",
+    "2 - Silo Subterrâneo - AC1/Abastecimento de Cal Micro - AC1",
+    0.0122932781688124
+  ],
+
+  // ACIARIA 1 - FUNDENTES
+
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 1",
+    "0 - Recebimento de Fundentes - Silo - AC1",
+    0.207818900648086
+  ],
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 1",
+    "1 - Silo - AC1/Silo Subterrâneo - AC1",
+    0.207818900648086
+  ],
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 1",
+    "2 - Silo Subterrâneo - AC1/Abastecimento de Fundentes - AC1",
+    0.208483518176264
+  ],
+
+  // ACIARIA 1 - DESSULFURANTES
+
+  [
+    "Recebimento/Abastecimento de Dessulfurantes - Aciaria 1",
+    "0 - Recebimento de Dessulfurantes - Silo - AC1",
+    0.0859146387939138
+  ],
+  [
+    "Recebimento/Abastecimento de Dessulfurantes - Aciaria 1",
+    "1 - Silo - AC1/Silo Subterrâneo - AC1",
+    0.0859146387939138
+  ],
+  [
+    "Recebimento/Abastecimento de Dessulfurantes - Aciaria 1",
+    "2 - Silo Subterrâneo - AC1/Abastecimento de Dessulfurantes - AC1",
+    0.0859146387939138
+  ],
+
+  // ACIARIA 1 - LIGAS
+
+  [
+    "Recebimento de Ligas - Aciaria 1",
+    "Recebimento de ligas - AC 1",
+    0.0328540375174285
+  ],
+
+  // ACIARIA 2 - FUNDENTES
+
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 2",
+    "0 - Recebimento de Fundentes - Silo Subterrâneo - AC2",
+    0.509316783163651
+  ],
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 2",
+    "1 - Silo Subterrâneo - AC2/Abastecimento de Fundentes - AC2 - 8º andar",
+    0.486461542411283
+  ],
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 2",
+    "Movimentação no Silo de Cal 9.14A - AC2",
+    0.71934262768016
+  ],
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 2",
+    "Movimentação no Silo 9.12 - Finos de Cal",
+    1.01393385171319
+  ],
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 2",
+    "Movimentação no Silo 3.23 - Cal Calcítica",
+    0.305037753247437
+  ],
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 2",
+    "Movimentação no Silo de Cal Micro - Silo CASOB - AC2",
+    null
+  ],
+
+  // ACIARIA 2 - DESSULFURANTES
+
+  [
+    "Recebimento/Abastecimento de Dessulfurantes - Aciaria 2",
+    "0 - Recebimento de Dessulfurantes - Silo Subterrâneo - AC2",
+    0.200467490519132
+  ],
+  [
+    "Recebimento/Abastecimento de Dessulfurantes - Aciaria 2",
+    "1 - Silo Subterrâneo - AC2/Abastecimento de Dessulfurantes - AC2",
+    0.200467490519132
+  ],
+
+  // ACIARIA 2 - LIGAS
+
+  [
+    "Recebimento de Ligas - Aciaria 2",
+    "Recebimento de ligas - AC 2",
+    0.0766594208739998
+  ],
+
+  // MISTURA DE FINOS
+
+  [
+    "Envio de Mistura de Finos para Baia de Lama",
+    "Caminhão/Baia de Mistura de Finos das Aciarias (Baia de Lama)",
+    6.86650570614496
+  ],
+
+  // DOLOMITA
+
+  [
+    "Recuperação de Dolomita - Pátio 28",
+    "Descarregamento/recuperação de Dolomita",
+    0.107733914345024
+  ]
+
+];
+
+movimentacaoAciaria.forEach(([rota, nome, mp]) => {
+  adicionarFonteAciaria(
+    "Movimentação de materiais",
+    rota,
+    nome,
+    mp
+  );
+});
+
+
+/* ==========================
+   FONTES FUGITIVAS
+   ========================== */
+
+const fugitivasAciaria = [
+
+  [
+    "Recebimento/Abastecimento de Fundentes - Aciaria 2",
+    "Peneiramento de Cal Calcítico - AC2",
+    0.142268743271331
+  ],
+  [
+    "Outras fugitivas",
+    "Lanternim Aciaria 1",
+    10.135224719357
+  ],
+  [
+    "Outras fugitivas",
+    "Lanternim Aciaria 2",
+    28.0985951705533
+  ],
+  [
+    "Outras fugitivas",
+    "Recuperação das Panelas AC1",
+    0.090719237848017
+  ],
+  [
+    "Outras fugitivas",
+    "Recuperação das Panelas AC2",
+    0.334889611242442
+  ],
+  [
+    "Outras fugitivas",
+    "Preparação da Sucata",
+    1.72147411100192
+  ]
+
+];
+
+fugitivasAciaria.forEach(([rota, nome, mp]) => {
+  adicionarFonteAciaria(
+    "Fontes fugitivas",
+    rota,
+    nome,
+    mp
+  );
+});
+
+
+/* ==========================
+   ÁREAS EXPOSTAS
+   ========================== */
+
+const areasExpostasAciaria = [
+
+  [
+    "Pátio de Carepa",
+    "Carepa",
+    0.00244599367570615
+  ],
+  [
+    "Pátio 28",
+    "Calcário",
+    0.000545061562322304
+  ],
+  [
+    "Pátio 28",
+    "Calcário",
+    0.0000327863864974007
+  ],
+  [
+    "Pátio 28",
+    "Calcário",
+    0.0000215238051258798
+  ],
+  [
+    "Pátio 28",
+    "Dolomita",
+    0.0000304711653831563
+  ]
+
+];
+
+areasExpostasAciaria.forEach(([rota, nome, mp]) => {
+  adicionarFonteAciaria(
+    "Áreas expostas",
+    rota,
+    nome,
+    mp
+  );
+});
+/* =====================================================
+   COQUERIAS - INVENTÁRIO 2025
+   MOVIMENTAÇÃO DE MATERIAIS E ÁREAS EXPOSTAS
+   Fonte: Inventário revisado 2025
+   ===================================================== */
+
+function adicionarRotaCoqueria(rota, registros) {
+  registros.forEach(([nome, mp]) => {
+    adicionarFonteCoqueria(
+      "Movimentação de materiais", rota, nome, mp
+    );
+  });
+}
+
+function adicionarAreaExpostaCoqueria(patio, registros) {
+  registros.forEach(([nome, mp]) => {
+    adicionarFonteCoqueria(
+      "Áreas expostas", patio, nome, mp
+    );
+  });
+}
+
+function registrarSequenciaCoqueria(rota, nomes, valores) {
+  if (nomes.length !== valores.length) {
+    throw new Error("Quantidade de fontes e valores diferente: " + rota);
   }
+  adicionarRotaCoqueria(
+    rota,
+    nomes.map((nome, i) => [nome, valores[i]])
+  );
+}
 
-  linha.appendChild(td);
+/* 1. RECEBIMENTO DE CARVÃO */
 
-  return td;
+registrarSequenciaCoqueria(
+  "Recebimento de Carvão via Virador de Vagões / Pátios 1 a 5",
+  [
+    "0 - TR - Car Dumper 1 (recebimento de Carvão)",
+    "0 - TR - Car Dumper 2 (recebimento de Carvão)",
+    ...[1,2,3,4].map(n => `${n} - TR - Torre de Transferência ${n}`),
+    ...[1,2,3,4,5].map((n,i) =>
+      `${i+5} - TR - Empilhamento de Carvão - Pátio ${n}`)
+  ],
+  [
+    0.00224651322789514,
+    0.0028270382619657,
+    0.00916853125604134,
+    0.00837126766855949,
+    0.00677674049359578,
+    0.00438494973115021,
+    0.000392339469198574,
+    0.000784678938397147,
+    0.00117701840759572,
+    0.00058850920379786,
+    0.00156935787679429
+  ]
+);
+
+/* 2. ENVIO DE CARVÃO PARA A COQUERIA */
+
+registrarSequenciaCoqueria(
+  "Envio de Carvão para a Coqueria - Pátios 1 a 5",
+  [
+    ...[1,2,3,4,5].map((n,i) =>
+      `${i} - TR - Recuperação de Carvão - Pátio ${n}`),
+    ...[8,7,6,5].map((n,i) =>
+      `${i+5} - TR - Torre de Transferência ${n}`),
+    "9 - TR - Britagem de Carvão - Coqueria",
+    "10 - TR - Blendagem e Balança (Silos de Estocagem de Carvão)",
+    "11 - TR - Envio de Carvão para a Coqueria (Misturador de carvão)",
+    "12 - TR - Envio de Carvão para a Coqueria",
+    "13 - TR - Torre de Transferência da Coqueria 2",
+    "14 - TR - Envio de Carvão para a Coqueria (Silos de Estocagem)"
+  ],
+  [
+    0.0000475448358750114,
+    0.0000950896717500228,
+    0.000142634507625034,
+    0.0000713172538125171,
+    0.000190179343500046,
+    0.00347926657533085,
+    0.00317672165573686,
+    0.00257163181654889,
+    0.00166399705776693,
+    ...Array(6).fill(0.00347926657533085)
+  ]
+);
+
+/* 3. INJEÇÃO DE FINOS DE CARVÃO DOS ALTOS-FORNOS */
+
+registrarSequenciaCoqueria(
+  "Sistema de Injeção de finos de Carvão dos Altos-Fornos - Pátios 1 a 5",
+  [
+    ...[1,2,3,4,5].map((n,i) =>
+      `${i} - TR - Recuperação de Carvão - Pátio ${n}`),
+    ...[8,7,6,5].map((n,i) =>
+      `${i+5} - TR - Torre de Transferência ${n}`),
+    "9 - TR - Finos de Carvão AF"
+  ],
+  [
+    0.00008599852408298,
+    0.00017199704816596,
+    0.00025799557224894,
+    0.00012899778612447,
+    0.00034399409633192,
+    0.00629325530024506,
+    0.0057460157089194,
+    0.00465153652626809,
+    0.00300981775229112,
+    0.00629325530024506
+  ]
+);
+
+/* 4. RECEBIMENTO DE COQUE */
+
+registrarSequenciaCoqueria(
+  "Recebimento de Coque via Virador de Vagões / Pátios 1 a 4",
+  [
+    "0 - TR - Car Dumper 1 (recebimento de Coque)",
+    "0 - TR - Car Dumper 2 (recebimento de Coque)",
+    ...[1,2,3,4].map(n => `${n} - TR - Torre de Transferência ${n}`),
+    ...[1,2,3,4].map((n,i) =>
+      `${i+5} - TR - Empilhamento de Coque - Pátio ${n}`)
+  ],
+  [
+    0.001675976431321,
+    0.00210906814999548,
+    0.00384017954805233,
+    0.00320014962337694,
+    0.00256011969870155,
+    0.00192008977402616,
+    0.0000490908930208202,
+    0.0000490908930208202,
+    0.0000490908930208202,
+    0.000147272679062461
+  ]
+);
+
+/* 5. ENVIO DE COQUE PARA A COQUERIA */
+
+registrarSequenciaCoqueria(
+  "Envio de Coque para a Coqueria - Pátios 1 a 4",
+  [
+    ...[1,2,3,4].map((n,i) =>
+      `${i} - TR - Recuperação de Coque - Pátio ${n}`),
+    ...[8,7,6,5].map((n,i) =>
+      `${i+4} - TR - Torre de Transferência ${n}`),
+    "8 - TR - Britagem de Carvão - Coqueria",
+    "9 - TR - Blendagem e Balança (Silos de Estocagem de Carvão)",
+    "10 - TR - Envio de Carvão para a Coqueria (Misturador de carvão)",
+    "11 - TR - Envio de Carvão para a Coqueria",
+    "12 - TR - Torre de Transferência da Coqueria 2",
+    "13 - TR - Envio de Carvão para a Coqueria (Silos de Estocagem)"
+  ],
+  [
+    0.0000504914879315726,
+    0.0000504914879315726,
+    0.0000504914879315726,
+    0.000151474463794718,
+    0.00121935585776561,
+    0.00101612988147134,
+    0.000812903905177072,
+    0.000609677928882804,
+    ...Array(6).fill(0.00121935585776561)
+  ]
+);
+
+/* 6. ENVIO DE COQUE PARA AF2 */
+
+registrarSequenciaCoqueria(
+  "Envio de Coque para o AF2 - Pátios 1 a 4",
+  [
+    ...[1,2,3,4].map((n,i) =>
+      `${i} - TR - Recuperação de Coque - Pátio ${n}`),
+    ...[1,2,3,4].map((n,i) =>
+      `${i+4} - TR - Carregamento de Coque - Caminhão - Pátio ${n}`),
+    "8 - TR - Rampa K11",
+    "9 - TR - B201 (calha de transferência de coque)",
+    "10 - TR - Depósito de Coque"
+  ],
+  [
+    0.0000981963618464388,
+    0.0000981963618464388,
+    0.0000981963618464388,
+    0.000294589085539316,
+    0.0000981963618464388,
+    0.0000981963618464388,
+    0.0000981963618464388,
+    0.000294589085539316,
+    0.00116175063549468,
+    0.00118570786813607,
+    0.0693077610944582
+  ]
+);
+
+/* 7. DESCARGA DE COQUE NA RAMPA 6 */
+
+registrarSequenciaCoqueria(
+  "Descarga de Coque na Rampa 6 / Pátio 19",
+  [
+    "0 - TR - Descarga de Coque na Rampa 6 - Pátio 19 (Caminhão)",
+    ...[1,2,3,4,5].map(n =>
+      `${n} - TR - Torre de Transferência ${n} - Pátio 19`),
+    "6 - TR - Silo - Pátio 19",
+    "7 - TR - Carregamento do vagão (Coque AF3)"
+  ],
+  [
+    0.0268666980392112,
+    ...Array(6).fill(0.00488776765944048),
+    0.0656855812546451
+  ]
+);
+
+/* 8. DESCARGA DE COQUE FINO */
+
+registrarSequenciaCoqueria(
+  "Descarga de Coque Fino na Rampa 6 / Pátio 19",
+  [
+    "0 - TR - Descarga de Coque na Rampa 6 - Pátio 19 (Caminhão)",
+    ...[1,2,3,4,5].map(n =>
+      `${n} - TR - Torre de Transferência ${n} - Pátio 19`),
+    "6 - TR - Silo - Pátio 19",
+    "7 - TR - Carregamento do caminhão (Silo de Coque Fino)"
+  ],
+  [
+    0.00905427380005672,
+    ...Array(7).fill(0.00790514809961708)
+  ]
+);
+
+/* 9. ENVIO DE COQUE PARA AF3 - PÁTIO 19 */
+
+registrarSequenciaCoqueria(
+  "Envio de Coque para o AF3 - Pátio 19",
+  [
+    "0 - TR - Descarga de Coque na Rampa 5 (vagão)",
+    "1 - TR - Torre de transferência destino AF",
+    "2 - TR - Torre de transferência 1 - Destino AF",
+    "3 - TR - Torre de transferência 2 - Destino AF",
+    "4 - TR - Torre de transferência 3 - Destino AF",
+    "5 - TR - Depósito de Coque"
+  ],
+  [
+    0.0467577541953473,
+    ...Array(4).fill(0.00488776765944048),
+    0.142851473929345
+  ]
+);
+
+/* 10. ENVIO DE COQUE PRODUZIDO PARA AF3 */
+
+registrarSequenciaCoqueria(
+  "Envio de Coque para o AF3 - Coqueria (Coque produzido)",
+  [
+    "0 - TR - Descarga de Coque na Rampa 3 (coque da produção) - Vagão",
+    "1 - TR - Torre de transferência - Destino AF",
+    "2 - TR - Torre de transferência 1 - Destino AF",
+    "3 - TR - Torre de transferência 2 - Destino AF",
+    "4 - TR - Torre de transferência 3 - Destino AF",
+    "5 - TR - Depósito de Coque"
+  ],
+  [
+    0.0343906120388195,
+    ...Array(4).fill(0.00359498278316439),
+    0.105068126209674
+  ]
+);
+
+/* 11. RECEBIMENTO DE CVP */
+
+registrarSequenciaCoqueria(
+  "Recebimento de CVP via Carreta (Hopper) / Pátios 1 a 3",
+  [
+    "0 - TR - Hopper (recebimento de CVP)",
+    ...[1,2,3].map(n => `${n} - TR - Torre de Transferência ${n}`),
+    ...[1,2,3].map((n,i) =>
+      `${i+4} - TR - Empilhamento de CVP - Pátio ${n}`)
+  ],
+  [
+    0.00416813179734274,
+    0.00130733697993411,
+    0.000980502734950584,
+    0.000326834244983528,
+    0.000025068491858665,
+    0.0000501369837173299,
+    0.000025068491858665
+  ]
+);
+
+/* 12. ENVIO DE CVP PARA COQUERIA */
+
+registrarSequenciaCoqueria(
+  "Envio de CVP para a Coqueria - Pátios 1 a 3",
+  [
+    ...[1,2,3].map((n,i) =>
+      `${i} - TR - Recuperação de CVP - Pátio ${n}`),
+    ...[8,7,6].map((n,i) =>
+      `${i+3} - TR - Torre de Transferência ${n}`),
+    "6 - TR - Britagem de Carvão - Coqueria",
+    "7 - TR - Blendagem e Balança (Silos de Estocagem de Carvão)",
+    "8 - TR - Envio de Carvão para a Coqueria (Misturador de carvão)",
+    "9 - TR - Envio de Carvão para a Coqueria",
+    "10 - TR - Torre de Transferência da Coqueria 2",
+    "11 - Envio de Carvão para a Coqueria (Silos de Estocagem)"
+  ],
+  [
+    0.0000841618356130664,
+    0.000168323671226133,
+    0.0000841618356130664,
+    0.00135499046749129,
+    0.00101624285061847,
+    0.000338747616872823,
+    ...Array(6).fill(0.00135499046749129)
+  ]
+);
+
+/* 13. RECEBIMENTO DE ANTRACITO */
+
+registrarSequenciaCoqueria(
+  "Recebimento de Antracito via Virador de Vagões / Pátio 4",
+  [
+    "0 - TR - Car Dumper 1 (recebimento de Antracito)",
+    "0 - TR - Car Dumper 2 (recebimento de Antracito)",
+    ...[1,2,3,4].map(n => `${n} - TR - Torre de Transferência ${n}`),
+    "5 - TR - Empilhamento de Antracito - Pátio 4"
+  ],
+  [
+    0.0000269875759121867,
+    0.0000339614780603539,
+    ...Array(4).fill(0.000110142433262014),
+    0.0000542019282966957
+  ]
+);
+
+/* 14. ENVIO DE ANTRACITO PARA SINTERIZAÇÃO */
+
+adicionarRotaCoqueria(
+  "Envio de Antracito para a Sinterização - Pátio 4",
+  [
+    ["0 - TR - Recuperação de Antracito - Pátio 4", 0.00000701280727274291],
+    ["1 - TR - Carregamento de Antracito (caminhão) - Pátio 4", 0.00000701280727274291]
+  ]
+);
+
+/* 15. RECEBIMENTO DE MOINHA DE EXTINÇÃO */
+
+registrarSequenciaCoqueria(
+  "Recebimento de Moinha de extinção / Pátios 1 a 4",
+  [
+    "0 - TR - Car Dumper 1 (recebimento de Coque Fino)",
+    "0 - TR - Car Dumper 2 (recebimento de Coque Fino)",
+    ...[1,2,3,4].map(n => `${n} - TR - Torre de Transferência ${n}`),
+    ...[1,2,3,4].map((n,i) =>
+      `${i+5} - TR - Empilhamento de Coque Fino - Pátio ${n}`)
+  ],
+  [
+    0.000249633584603551,
+    0.000249633584603551,
+    0.000751517745003716,
+    0.000563638308752787,
+    0.000375758872501858,
+    ...Array(5).fill(0.000187879436250929)
+  ]
+);
+
+/* 16. ENVIO DE MOINHA PARA SINTERIZAÇÃO */
+
+registrarSequenciaCoqueria(
+  "Envio de Moinha de extinção para a Sinterização - Pátios 1 a 4",
+  [
+    ...[1,2,3,4].map((n,i) =>
+      `${i} - TR - Recuperação de Coque Fino - Pátio ${n}`),
+    ...[1,2,3,4].map((n,i) =>
+      `${i+4} - TR - Carregamento de Coque Fino (caminhão) - Pátio ${n}`),
+    "8 - TR - Descarregamento de Coque Fino (caminhão) - Rod Mill"
+  ],
+  [
+    ...Array(8).fill(0.000145070570531624),
+    0.000580282282126497
+  ]
+);
+
+/* =====================================================
+   ÁREAS EXPOSTAS - COQUERIAS
+   ===================================================== */
+
+adicionarAreaExpostaCoqueria("Pátio 1", [
+  ["CVP", 0.00000453481928509201],
+  ["Coque", 0.00000780517911945045],
+  ["Carvão", 0],
+  ["Carvão", 0],
+  ["Coque Fino", 0.000000489518056776257]
+]);
+
+adicionarAreaExpostaCoqueria("Pátio 2", [
+  ["Carvão", 0],
+  ["Carvão", 0],
+  ["Carvão", 0],
+  ["Carvão", 0],
+  ["CVP", 0.00000195166067822738],
+  ["CVP", 0.00000420354801923546],
+  ["Coque", 0.00000644974939985494],
+  ["Coque fino", 0.000000261589453459357]
+]);
+
+adicionarAreaExpostaCoqueria("Pátio 3", [
+  ["CVP", 0.00000363575902715029],
+  ...Array(6).fill(["Carvão", 0]),
+  ["Coque fino", 0.000000293755556643196],
+  ["Coque", 0.00000905714198889495]
+]);
+
+adicionarAreaExpostaCoqueria("Pátio 4", [
+  ["Antracito", 0],
+  ["Carvão", 0],
+  ["Carvão", 0],
+  ["Carvão", 0],
+  ["Coque", 0.00000456212429980995],
+  ["Coque", 0.00000470549875937366],
+  ["Coque", 0.00000227097679807393],
+  ["Coque fino", 0.000000314131799880554]
+]);
+
+adicionarAreaExpostaCoqueria("Pátio 5", [
+  ...Array(8).fill(["Carvão", 0])
+]);
+
+adicionarAreaExpostaCoqueria("Pátio 19", [
+  ["Coque", 0.00115894761807363]
+]);
+
+/* =====================================================
+   VERIFICAÇÃO DOS REGISTROS
+   ===================================================== */
+
+const registrosCoqueriaNovos = registrosHierarquia.filter(
+  f => f.area === "Coquerias" &&
+  (f.tipo === "Movimentação de materiais" ||
+   f.tipo === "Áreas expostas")
+);
+
+console.log(
+  "Coquerias - registros de movimentação e áreas expostas:",
+  registrosCoqueriaNovos.length
+);/* ============================================
+   COQUERIAS - FONTES FUGITIVAS
+   INVENTÁRIO 2025
+   ============================================ */
+
+function adicionarFonteCoqueria(tipo, rota, nome, mp) {
+  registrosHierarquia.push({
+    area: "Coquerias",
+    tipo: tipo,
+    rota: rota,
+    nome: nome,
+    controle: "Não informado",
+    mp: mp
+  });
+}
+
+const fugitivasCoqueria = [
+
+  ["Outras fugitivas",
+   "Britagem de Carvão - Envio Coqueria",
+   0.0372068702678794],
+
+  ["Outras fugitivas",
+   "Britagem de Coque Verde de Petróleo - Envio Coqueria",
+   0.0258094554413023],
+
+  ["Outras fugitivas",
+   "Britagem de Coque Médio Volátil - Envio Coqueria",
+   0.023225927733912],
+
+  ["Outras fugitivas",
+   "Blendagem de Carvão",
+   0.0862422534430938],
+
+  ["Outras fugitivas",
+   "Peneiramento de Coque - Pátios 1 a 4 (Peneira móvel)",
+   0.00934050581978556],
+
+  ["Outras fugitivas",
+   "Peneiramento de Coque - Pátio 19 (Peneira móvel)",
+   0.0334117627141555],
+
+  ["Outras fugitivas",
+   "Enfornamento - Coqueria 2 Bateria 3",
+   1.27586635802718]
+
+];
+
+fugitivasCoqueria.forEach(([rota,nome,mp]) => {
+  adicionarFonteCoqueria(
+    "Fontes fugitivas",
+    rota,
+    nome,
+    mp
+  );
+});
+/* Incorporar fontes pontuais das demais áreas */
+
+novasFontesPontuais.forEach(f => {
+  registrosHierarquia.push({...f});
+});
+const categoriasOrdem = [
+ "Fontes pontuais","Fontes fugitivas",
+ "Movimentação de materiais","Áreas expostas",
+ "Vias de tráfego","Máquinas e equipamentos"
+];
+
+function normalizar(texto) {
+ return String(texto??"").normalize("NFD")
+  .replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+}
+function formato(n) {
+ if(n===null || !Number.isFinite(n))return "Não informado";
+ if(n===0)return "0,00";
+ return n.toLocaleString("pt-BR",{
+  minimumFractionDigits:n<0.01?6:2,
+  maximumFractionDigits:n<0.01?8:2
+ });
+}
+function percentual(n) {
+ return Number.isFinite(n)
+  ? n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%"
+  : "Não disponível";
+}
+function el(tag,texto,classe) {
+ const e=document.createElement(tag);
+ if(texto!==undefined)e.textContent=texto;
+ if(classe)e.className=classe;
+ return e;
+}
+function somar(lista) {
+ return lista.reduce((s,f)=>s+(Number.isFinite(f.mp)?f.mp:0),0);
+}
+function resumoDetalhe(nome,total) {
+ const s=el("summary");
+ s.append(el("span",nome),el("span",formato(total)+" kg/h","hierarquia-total"));
+ return s;
+}
+function tabelaFontes(lista) {
+ const wrap=el("div",undefined,"tabela-wrap");
+ const table=el("table",undefined,"hierarquia-tabela");
+ const thead=el("thead"),head=el("tr");
+ ["Fonte / Equipamento","Sistema de controle","MP (kg/h)"].forEach(t=>head.append(el("th",t)));
+ thead.append(head);table.append(thead);
+ const tbody=el("tbody");
+ lista.forEach(f=>{
+  const tr=el("tr");
+  tr.append(el("td",f.nome),el("td",f.controle||"Não informado"),
+            el("td",formato(f.mp),"numero"));
+  tbody.append(tr);
+ });
+ table.append(tbody);wrap.append(table);
+ return wrap;
+}
+
+function renderHierarquia() {
+ const destino=document.getElementById("hierarquia-emissoes");
+ const busca=normalizar(document.getElementById("busca-hierarquia").value);
+ destino.replaceChildren();
+ let exibidas=0;
+
+ areas.forEach(([area,total])=>{
+  const todas=registrosHierarquia.filter(f=>f.area===area);
+  const categorias=totaisCategorias[area]||{};
+  const nomes = categoriasOrdem.filter(nome =>
+  Object.hasOwn(categorias,nome) ||
+  todas.some(f => f.tipo === nome)
+);
+
+  const areaMatch=normalizar(area).includes(busca);
+  const blocoArea=el("details",undefined,"hierarquia-area");
+  const resumoArea=resumoDetalhe(area,total);
+  blocoArea.append(resumoArea);
+  let categoriasVisiveis=0;
+
+  nomes.forEach(nome=>{
+   const lista=todas.filter(f=>f.tipo===nome);
+   const catMatch=normalizar(nome).includes(busca);
+   const filtrada=lista.filter(f=>normalizar(
+    [f.nome,f.rota,f.controle].join(" ")).includes(busca));
+   if(busca && !areaMatch && !catMatch && !filtrada.length)return;
+
+   const valor = Object.hasOwn(categorias,nome)
+  ? categorias[nome]
+  : somar(lista);
+   const blocoCat=el("details",undefined,"hierarquia-categoria");
+   blocoCat.append(resumoDetalhe(nome,valor));
+   const visiveis=(!busca||areaMatch||catMatch)?lista:filtrada;
+
+   if(!visiveis.length){
+    blocoCat.append(el("p","Detalhamento individual ainda não cadastrado nesta visualização. O total consolidado permanece disponível.","hierarquia-vazio"));
+   }else{
+    const rotas=new Map();
+    visiveis.forEach(f=>{
+     const rota=f.rota||"Não aplicável";
+     if(!rotas.has(rota))rotas.set(rota,[]);
+     rotas.get(rota).push(f);
+    });
+    [...rotas.entries()].sort((a,b)=>a[0].localeCompare(b[0],"pt-BR"))
+    .forEach(([rota,listaRota])=>{
+     const blocoRota=el("details",undefined,"hierarquia-rota");
+     blocoRota.append(resumoDetalhe(rota,somar(listaRota)));
+     const conteudo=el("div",undefined,"hierarquia-conteudo");
+     conteudo.append(tabelaFontes(listaRota));
+     blocoRota.append(conteudo);
+     if(busca)blocoRota.open=true;
+     blocoCat.append(blocoRota);
+    });
+   }
+   if(busca)blocoCat.open=true;
+   blocoArea.append(blocoCat);
+   categoriasVisiveis++;
+  });
+
+  if(categoriasVisiveis){
+   if(busca)blocoArea.open=true;
+   destino.append(blocoArea);
+   exibidas++;
+  }
+ });
+
+ if(!exibidas)destino.append(el("p","Nenhuma fonte encontrada.","hierarquia-vazio"));
+ document.getElementById("status-hierarquia").textContent=
+  exibidas+" área(s) exibida(s). Totais consolidados não são recalculados pela pesquisa.";
+}
+
+document.getElementById("busca-hierarquia")
+ .addEventListener("input",renderHierarquia);
+document.getElementById("expandir-hierarquia")
+ .addEventListener("click",()=>{
+  document.querySelectorAll("#hierarquia-emissoes details").forEach(d=>d.open=true);
+ });
+document.getElementById("recolher-hierarquia")
+ .addEventListener("click",()=>{
+  document.querySelectorAll("#hierarquia-emissoes details").forEach(d=>d.open=false);
+ });
+function criarBarra(valor,maximo) {
+ const div=el("div",undefined,"barra");
+ const span=el("span");
+ span.style.width=(maximo>0?Math.max(0,Math.min(100,valor/maximo*100)):0)+"%";
+ div.append(span);
+ return div;
 }
 
 function renderGrafico(id,dados,total) {
-
-  const destino = document.getElementById(id);
-
-  if(!destino) return;
-
-  destino.replaceChildren();
-
-  const maximo = Math.max(...dados.map(item=>item[1]));
-
-  dados.forEach(([nome,valor])=>{
-
-    const item = document.createElement("div");
-    item.className = "grafico-item";
-
-    const titulo = document.createElement("p");
-
-    const participacao = total > 0
-      ? valor / total * 100
-      : 0;
-
-    titulo.textContent =
-      nome + " | " +
-      formato(valor) + " kg/h | " +
-      percentual(participacao);
-
-    item.appendChild(titulo);
-
-    item.appendChild(criarBarra(valor,maximo));
-
-    destino.appendChild(item);
-
-  });
+ const destino=document.getElementById(id);
+ if(!destino)return;
+ destino.replaceChildren();
+ const max=Math.max(1,...dados.map(d=>d[1]));
+ dados.forEach(([nome,valor])=>{
+  const item=el("div",undefined,"grafico-item");
+  item.append(el("p",nome+" | "+formato(valor)+" kg/h | "+
+   percentual(total>0?valor/total*100:0)));
+  item.append(criarBarra(valor,max));
+  destino.append(item);
+ });
 }
 
 function renderFontes() {
+ const destino=document.getElementById("tabela-fontes");
+ destino.replaceChildren();
+ const busca=normalizar(document.getElementById("busca").value);
+ const tipo=document.getElementById("tipo").value;
+ const lista=fontes.filter(f=>
+  (tipo==="todos"||f[1]===tipo)&&normalizar(f[0]).includes(busca)
+ ).sort((a,b)=>b[2]-a[2]);
 
-  const destino =
-    document.getElementById("tabela-fontes");
-
-  destino.replaceChildren();
-
-  const busca =
-    document.getElementById("busca")
-      .value.toLocaleLowerCase("pt-BR");
-
-  const tipo =
-    document.getElementById("tipo").value;
-
-  const filtradas = fontes.filter(f=>
-    (tipo === "todos" || f[1] === tipo) &&
-    f[0].toLocaleLowerCase("pt-BR").includes(busca)
-  ).sort((a,b)=>b[2]-a[2]);
-
-  if(!filtradas.length) {
-
-    const tr = document.createElement("tr");
-
-    const td = criarCelula(
-      tr,
-      "Nenhuma fonte encontrada."
-    );
-
-    td.colSpan = 4;
-
-    destino.appendChild(tr);
-
-    return;
-  }
-
-  filtradas.forEach(f=>{
-
-    const tr = document.createElement("tr");
-
-    criarCelula(tr,f[0]);
-
-    criarCelula(tr,f[1]);
-
-    criarCelula(
-      tr,
-      formato(f[2]),
-      "numero"
-    );
-
-    const td = document.createElement("td");
-
-    const participacao =
-      f[2] / TOTAL_SINTER * 100;
-
-    td.appendChild(
-      criarBarra(f[2],TOTAL_SINTER)
-    );
-
-    const label = document.createElement("small");
-
-    label.textContent =
-      percentual(participacao);
-
-    td.appendChild(label);
-
-    tr.appendChild(td);
-
-    destino.appendChild(tr);
-
-  });
+ if(!lista.length){
+  const tr=el("tr"),td=el("td","Nenhuma fonte encontrada.");
+  td.colSpan=4;tr.append(td);destino.append(tr);return;
+ }
+ lista.forEach(f=>{
+  const tr=el("tr");
+  tr.append(el("td",f[0]),el("td",f[1]),el("td",formato(f[2]),"numero"));
+  const td=el("td");
+  td.append(criarBarra(f[2],TOTAL_SINTER));
+  td.append(el("small",percentual(f[2]/TOTAL_SINTER*100)));
+  tr.append(td);destino.append(tr);
+ });
 }
 
-function renderHistorico() {
-
-  const destino =
-    document.getElementById("tabela-historico");
-
-  destino.replaceChildren();
-
-  historico.forEach(f => {
-
-    const tr = document.createElement("tr");
-
-    const valor2019 = f[1];
-    const valor2025 = f[2];
-
-    const diferenca =
-      valor2025 === null
-      ? null
-      : valor2025 - valor2019;
-
-    const variacao =
-      diferenca === null || valor2019 === 0
-      ? null
-      : diferenca / valor2019 * 100;
-
-    // Define a cor conforme a variação
-    const classeVariacao =
-      diferenca === null
-      ? "numero"
-      : diferenca > 0
-      ? "numero aumento"
-      : diferenca < 0
-      ? "numero reducao"
-      : "numero sem-variacao";
-
-    // Adiciona o sinal + nos aumentos
-    function formatarVariacao(valor, porcentagem = false) {
-
-      if (valor === null) {
-        return "Não disponível";
-      }
-
-      const sinal = valor > 0 ? "+" : "";
-
-      return sinal +
-        formato(valor) +
-        (porcentagem ? "%" : "");
-    }
-
-    criarCelula(tr, f[0]);
-
-    criarCelula(
-      tr,
-      formato(valor2019),
-      "numero"
-    );
-
-    criarCelula(
-      tr,
-      formato(valor2025),
-      "numero"
-    );
-
-    // Diferença em kg/h
-    criarCelula(
-      tr,
-      formatarVariacao(diferenca),
-      classeVariacao
-    );
-
-    // Variação percentual
-    criarCelula(
-      tr,
-      formatarVariacao(variacao, true),
-      classeVariacao
-    );
-
-    destino.appendChild(tr);
-
-  });
-
+function sinalFormatado(valor,sufixo="") {
+ if(!Number.isFinite(valor))return "Não disponível";
+ return (valor>0?"+":"")+formato(valor)+sufixo;
+}
+function renderComparativo(id,dados) {
+ const destino=document.getElementById(id);
+ destino.replaceChildren();
+ dados.forEach(([nome,a,b])=>{
+  const delta=b-a;
+  const pct=a!==0?delta/a*100:null;
+  const classe=delta>0?"numero aumento":delta<0?"numero reducao":"numero sem-variacao";
+  const tr=el("tr");
+  tr.append(el("td",nome),el("td",formato(a),"numero"),
+   el("td",formato(b),"numero"),
+   el("td",sinalFormatado(delta),classe),
+   el("td",sinalFormatado(pct,"%"),classe));
+  destino.append(tr);
+ });
 }
 
-document.querySelectorAll("nav button")
-  .forEach(botao=>{
-
-    botao.addEventListener("click",()=>{
-
-      document.querySelectorAll("nav button")
-        .forEach(b=>b.classList.remove("ativo"));
-
-      document.querySelectorAll(".aba")
-        .forEach(a=>a.classList.remove("ativa"));
-
-      botao.classList.add("ativo");
-
-      document.getElementById(
-        botao.dataset.aba
-      ).classList.add("ativa");
-
-    });
-
+function desenharPareto(destinoId,resumoId,dados,titulo) {
+ const destino=document.getElementById(destinoId);
+ const resumo=document.getElementById(resumoId);
+ destino.replaceChildren();
+ const lista=dados.map(d=>({nome:d[0],a:d[1],b:d[2]}))
+  .sort((x,y)=>y.b-x.b);
+ const totalA=lista.reduce((s,d)=>s+d.a,0);
+ const totalB=lista.reduce((s,d)=>s+d.b,0);
+ const max=Math.max(1,...lista.flatMap(d=>[d.a,d.b]));
+ const grupo=145,esq=65,topo=45,alturaG=300,base=topo+alturaG;
+ const largura=esq+lista.length*grupo+40,altura=base+115;
+ const NS="http://www.w3.org/2000/svg";
+ function svg(tag,attrs={},text) {
+  const e=document.createElementNS(NS,tag);
+  Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+  if(text!==undefined)e.textContent=text;
+  return e;
+ }
+ const grafico=svg("svg",{
+  width:largura,height:altura,viewBox:`0 0 ${largura} ${altura}`,
+  role:"img","aria-label":titulo
+ });
+ destino.append(grafico);
+ const escala=Math.ceil(max/5)*5;
+ for(let i=0;i<=5;i++){
+  const valor=escala*i/5,y=base-valor/escala*alturaG;
+  grafico.append(svg("line",{
+   x1:esq,y1:y,x2:largura-30,y2:y,stroke:"#DCE8DF"
+  }));
+  grafico.append(svg("text",{
+   x:esq-8,y:y+4,"text-anchor":"end","font-size":11,fill:"#24352B"
+  },formato(valor)));
+ }
+ lista.forEach((d,i)=>{
+  const centro=esq+i*grupo+grupo/2;
+  [[d.a,"#1672B8",-34,"2019"],[d.b,"#23A45A",4,"2025"]]
+  .forEach(([valor,cor,offset,ano])=>{
+   const y=base-valor/escala*alturaG;
+   const barra=svg("rect",{
+    x:centro+offset,y,width:30,height:Math.max(0,base-y),
+    rx:3,fill:cor
+   });
+   barra.append(svg("title",{},`${d.nome} | ${ano}: ${formato(valor)} kg/h`));
+   grafico.append(barra);
+   grafico.append(svg("text",{
+    x:centro+offset+15,y:Math.max(12,y-7),
+    "text-anchor":"middle","font-size":10,fill:cor
+   },formato(valor)));
   });
+  const palavras=d.nome.split(" ");
+  const linhas=[];let linha="";
+  palavras.forEach(p=>{
+   if((linha+" "+p).trim().length>20&&linha){
+    linhas.push(linha);linha=p;
+   }else linha+=(linha?" ":"")+p;
+  });
+  if(linha)linhas.push(linha);
+  const texto=svg("text",{
+   x:centro,y:base+20,"text-anchor":"middle",
+   "font-size":10,fill:"#24352B"
+  });
+  linhas.slice(0,5).forEach((parte,j)=>{
+   texto.append(svg("tspan",{x:centro,dy:j===0?0:13},parte));
+  });
+  texto.append(svg("title",{},d.nome));
+  grafico.append(texto);
+ });
+ const delta=totalB-totalA;
+ const pct=totalA!==0?delta/totalA*100:null;
+ resumo.textContent=
+  `Total das fontes comparadas: 2019 = ${formato(totalA)} kg/h; `+
+  `2025 = ${formato(totalB)} kg/h. `+
+  `Variação = ${sinalFormatado(delta)} kg/h (${sinalFormatado(pct,"%")}).`;
+}
 
-document.getElementById("busca")
-  .addEventListener("input",renderFontes);
+document.querySelectorAll("nav button").forEach(botao=>{
+ botao.addEventListener("click",()=>{
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("ativo"));
+  document.querySelectorAll(".aba").forEach(a=>a.classList.remove("ativa"));
+  botao.classList.add("ativo");
+  document.getElementById(botao.dataset.aba).classList.add("ativa");
+ });
+});
 
-document.getElementById("tipo")
-  .addEventListener("change",renderFontes);
+document.getElementById("busca").addEventListener("input",renderFontes);
+document.getElementById("tipo").addEventListener("change",renderFontes);
 
-renderGrafico(
-  "grafico-areas",
-  areas,
-  TOTAL_MP
-);
+document.getElementById("card-participacao").textContent=
+ percentual(TOTAL_SINTER/TOTAL_MP*100);
 
-renderGrafico(
-  "grafico-tipologias",
-  tipologias,
-  TOTAL_MP
-);
-
-renderGrafico(
-  "grafico-sinter",
-  composicaoSinter,
-  TOTAL_SINTER
-);
-
+renderHierarquia();
+renderGrafico("grafico-tipologias",tipologias,TOTAL_MP);
+renderGrafico("grafico-sinter",composicaoSinter,TOTAL_SINTER);
 renderFontes();
+renderComparativo("tabela-historico",historico);
+renderComparativo("tabela-rotas-historico",dadosRotas);
 
-renderHistorico();
+desenharPareto("pareto-fontes","resumo-pareto-fontes",
+ historico,"Fontes pontuais da Sinterização");
+desenharPareto("pareto-rotas","resumo-pareto-rotas",
+ dadosRotas,"Rotas de Sinterização");
+
+const totalRota19=dadosRotas.reduce((s,d)=>s+d[1],0);
+const totalRota25=dadosRotas.reduce((s,d)=>s+d[2],0);
+document.getElementById("resumo-rotas").textContent=
+ `As cinco rotas apresentam variação líquida de `+
+ `${sinalFormatado(totalRota25-totalRota19)} kg/h, equivalente a `+
+ `${sinalFormatado((totalRota25-totalRota19)/totalRota19*100,"%")}.`;
 
 </script>
-
-<footer>
-  USIMINAS | Inventário de Emissões Atmosféricas
-  <br>
-  Material Particulado | 2019 e 2025
-  <br>
-  Análise técnica de emissões atmosféricas
-</footer>
-
 </body>
 </html>
