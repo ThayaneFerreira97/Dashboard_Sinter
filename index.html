@@ -198,6 +198,48 @@ footer {
   }
   .tabela-detalhamento {min-width:680px}
 }
+/* CENTRALIZAR TABELAS DO COMPARATIVO */
+
+#historico .hierarquia-conteudo table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+/* Primeira coluna: fonte/equipamento */
+#historico .hierarquia-conteudo th:first-child,
+#historico .hierarquia-conteudo td:first-child {
+  width: 32%;
+  text-align: left;
+}
+
+/* Demais colunas: valores numéricos */
+#historico .hierarquia-conteudo th:not(:first-child),
+#historico .hierarquia-conteudo td:not(:first-child) {
+  width: 17%;
+  text-align: center !important;
+  vertical-align: middle;
+}
+
+/* Centralizar valores positivos e negativos */
+#historico .hierarquia-conteudo .numero,
+#historico .hierarquia-conteudo .aumento,
+#historico .hierarquia-conteudo .reducao {
+  text-align: center !important;
+}
+
+/* Espaçamento uniforme */
+#historico .hierarquia-conteudo th,
+#historico .hierarquia-conteudo td {
+  padding: 12px 8px;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 700px) {
+  #historico .hierarquia-conteudo table {
+    min-width: 750px;
+  }
+}
 </style>
 </head>
 
@@ -652,6 +694,126 @@ adicionar("Sinterizações","Áreas expostas","Pátio E",[
 
 /* Fontes individuais adicionais de outras áreas */
 
+/* ============================================
+   ALTOS-FORNOS - FONTES PONTUAIS
+   INVENTÁRIO 2025
+   ============================================ */
+
+adicionar(
+  "Altos-Fornos",
+  "Fontes pontuais",
+  "Sistemas de emissão e despoeiramento",
+  [
+
+    [
+      "Alto-Forno 2 - Despoeiramento da Área de Corrida (FM 8 Câmaras)",
+      3.37081999881036
+    ],
+
+    [
+      "Alto-Forno 2 - Despoeiramento da Área de Matéria-prima (FM 8 câmaras)",
+      3.67077765420752
+    ],
+
+    [
+      "Alto-Forno 3 - Despoeiramento da Área de Corrida (FM 8 Câmaras)",
+      2.54347549432512
+    ],
+
+    [
+      "Alto-Forno 3 - Regenerador de Ar",
+      7.14206044028591
+    ],
+
+    [
+      "Altos-Fornos 1 e 2 - Regenerador de Ar",
+      4.33777721232877
+    ],
+
+    [
+      "EG-11A - Sistema de Despoeiramento da Matéria-prima do AF3",
+      4.93754784758888
+    ]
+
+  ]
+);
+/* ============================================
+   ALTOS-FORNOS
+   MOVIMENTAÇÃO DE MATERIAIS
+   ============================================ */
+
+function adicionarRotaAF(rota, fontes) {
+
+  adicionar(
+    "Altos-Fornos",
+    "Movimentação de materiais",
+    rota,
+    fontes
+  );
+
+}
+
+/* Transporte de sínter para AF2 */
+
+adicionarRotaAF(
+  "Transporte de sínter / AF2",
+  [
+    ["0 - Silos AF2/PV 6 a 10",0.83435481814127],
+    ["2 - CT-M1/CT-M2",0.409350084786374],
+    ["3 - CT-M2/Tremonha",0.409350084786374],
+    ["4 - Tremonha/Skip 1 e 2",0.409350084786374],
+    ["5 - Skip 1/Topo AF2",0.409350084786374],
+    ["6 - Skip 2/Topo AF2",0.409350084786374],
+    ["7 - Skip 1 e 2/Forno AF2",0.409350084786374]
+  ]
+);
+
+/* Transporte de sínter para AF3 */
+
+adicionarRotaAF(
+  "Transporte de sínter / AF3",
+  [
+    ["0 - Silos AF3/Peneiras de 1 a 8",2.84453811614967],
+    ["2 - Balanças de 1 a 8/CT-M1",1.3955836218672],
+    ["3 - CT-M1/CT-M2",1.3955836218672],
+    ["4 - CT-M2/Tremonhas 1 e 2",1.3955836218672],
+    ["5 - Tremonhas 1 e 2/CT-S1",1.3955836218672],
+    ["6 - CT-S1/Forno AF3",1.3955836218672]
+  ]
+);
+
+/* Transporte de coque para AF2 */
+
+adicionarRotaAF(
+  "Transporte de Coque para o Forno do AF2",
+  [
+    ["0 - Depósito de coque/CT-K203",0.0165723831884855],
+    ["1 - CT-K203/CT-K105",0.0165723831884855],
+    ["2 - CT-K105/Silo de Coque AF2",0.0693077610944582],
+    ["3 - Silos de Coque AF2/CT-C3",0.0693077610944582],
+    ["4 - CT-C3/CT-C1",0.0165723831884855],
+    ["5 - CT-C1/PV1",0.0165723831884855],
+    ["6 - CT-C3/CT-C2",0.0165723831884855],
+    ["7 - CT-C2/PV2",0.0165723831884855]
+  ]
+);
+
+/* Transporte de coque para AF3 */
+
+adicionarRotaAF(
+  "Transporte de Coque para o Forno do AF3",
+  [
+    ["0 - Depósito de Coque/CT-K208",0.0592807868636872],
+    ["1 - CT-K208/CT-K210",0.0592807868636872],
+    ["2 - CT-K210/CT-K211",0.0592807868636872],
+    ["3 - CT-K211/Silos de Coque AF3",0.247919600139019],
+    ["4 - Silos de Coque AF3/Peneiras 1 a 5",0.247919600139019],
+    ["6 - CT-C1/CT-C2",0.0474246294909498],
+    ["7 - CT-C2/Balanças de Coque 1 e 2",0.0474246294909498],
+    ["8 - Balanças de Coque 1 e 2/CT-S1",0.0474246294909498],
+    ["9 - CT-S1/Forno AF3",0.0474246294909498]
+  ]
+);
 adicionar("Aciarias","Fontes pontuais","Sistemas de despoeiramento",[
   ["Aciaria 2 - Despoeiramento Secundário 1 (FM 6 câmaras)",5.77691027346922],
   ["Máquina de Escarfagem - Despoeiramento (PE)",3.624432]
@@ -795,7 +957,9 @@ function tabelaFontes(lista) {
   tabela.append(thead);
 
   const tbody=el("tbody");
-  lista.forEach(f=>{
+  [...lista]
+  .sort((a, b) => b.mp - a.mp)
+  .forEach(f => {
     const tr=el("tr");
     tr.append(
       el("td",f.nome),
@@ -945,51 +1109,86 @@ function renderRotasExpansiveis() {
 
 /* HIERARQUIA DA VISÃO GERAL */
 
+/* =====================================================
+   VISÃO GERAL - ORDEM DECRESCENTE DE MP
+   Área > Tipologia > Rota > Equipamento
+   ===================================================== */
+
 function renderHierarquia() {
-  const destino = document.getElementById("hierarquia-emissoes");
+
+  const destino = document.getElementById(
+    "hierarquia-emissoes"
+  );
+
   const busca = normalizar(
     document.getElementById("busca-hierarquia").value
   );
 
   destino.replaceChildren();
+
   let exibidas = 0;
 
-  areas.forEach(([area, total]) => {
-    const todas = registros.filter(f => f.area === area);
+  // 1. Ordenar áreas pelo MP total
+  const areasOrdenadas = [...areas].sort(
+    (a, b) => b[1] - a[1]
+  );
+
+  areasOrdenadas.forEach(([area, total]) => {
+
+    const todas = registros.filter(
+      f => f.area === area
+    );
+
     const categorias = totaisCategorias[area] || {};
+
     const areaMatch = normalizar(area).includes(busca);
 
+    // 2. Identificar e ordenar tipologias
     const nomes = ordemCategorias
-  .filter(nome =>
-    Object.prototype.hasOwnProperty.call(
-      categorias,
-      nome
-    ) ||
-    todas.some(f => f.tipo === nome)
-  )
-  .sort((a, b) => {
-    const valorA = Object.prototype.hasOwnProperty.call(
-      categorias, a
-    )
-      ? categorias[a]
-      : somar(todas.filter(f => f.tipo === a));
+      .filter(tipo =>
+        Object.prototype.hasOwnProperty.call(
+          categorias, tipo
+        ) ||
+        todas.some(f => f.tipo === tipo)
+      )
+      .sort((a, b) => {
 
-    const valorB = Object.prototype.hasOwnProperty.call(
-      categorias, b
-    )
-      ? categorias[b]
-      : somar(todas.filter(f => f.tipo === b));
+        const valorA =
+          Object.prototype.hasOwnProperty.call(
+            categorias, a
+          )
+            ? categorias[a]
+            : somar(todas.filter(f => f.tipo === a));
 
-    return valorB - valorA;
-  });
+        const valorB =
+          Object.prototype.hasOwnProperty.call(
+            categorias, b
+          )
+            ? categorias[b]
+            : somar(todas.filter(f => f.tipo === b));
 
-    const blocoArea = el("details", undefined, "hierarquia-area");
-    blocoArea.append(resumoDetalhe(area, total));
+        return valorB - valorA;
+
+      });
+
+    const blocoArea = el(
+      "details",
+      undefined,
+      "hierarquia-area"
+    );
+
+    blocoArea.append(
+      resumoDetalhe(area, total)
+    );
 
     let categoriasVisiveis = 0;
 
     nomes.forEach(tipo => {
-      const lista = todas.filter(f => f.tipo === tipo);
+
+      const lista = todas.filter(
+        f => f.tipo === tipo
+      );
+
       const tipoMatch = normalizar(tipo).includes(busca);
 
       const filtrada = lista.filter(f =>
@@ -1003,93 +1202,180 @@ function renderHierarquia() {
         !areaMatch &&
         !tipoMatch &&
         !filtrada.length
-      ) return;
+      ) {
+        return;
+      }
 
-      const valor = Object.prototype.hasOwnProperty.call(
-        categorias, tipo
-      ) ? categorias[tipo] : somar(lista);
+      const valor =
+        Object.prototype.hasOwnProperty.call(
+          categorias, tipo
+        )
+          ? categorias[tipo]
+          : somar(lista);
 
       const blocoTipo = el(
-        "details", undefined, "hierarquia-categoria"
+        "details",
+        undefined,
+        "hierarquia-categoria"
       );
 
-      blocoTipo.append(resumoDetalhe(tipo, valor));
+      blocoTipo.append(
+        resumoDetalhe(tipo, valor)
+      );
 
-      const fontesVisiveis = (
-        !busca || areaMatch || tipoMatch
-      ) ? lista : filtrada;
+      const fontesVisiveis =
+        (!busca || areaMatch || tipoMatch)
+          ? lista
+          : filtrada;
 
       if (!fontesVisiveis.length) {
-        blocoTipo.append(el(
-          "p",
-          "Detalhamento individual não cadastrado. " +
-          "O total consolidado permanece disponível.",
-          "hierarquia-vazio"
-        ));
+
+        blocoTipo.append(
+          el(
+            "p",
+            "Detalhamento individual ainda não cadastrado. " +
+            "O total consolidado permanece disponível.",
+            "hierarquia-vazio"
+          )
+        );
+
       } else {
+
         const rotas = new Map();
 
         fontesVisiveis.forEach(f => {
-          if (!rotas.has(f.rota)) rotas.set(f.rota, []);
-          rotas.get(f.rota).push(f);
+
+          const nomeRota = f.rota || "Não aplicável";
+
+          if (!rotas.has(nomeRota)) {
+            rotas.set(nomeRota, []);
+          }
+
+          rotas.get(nomeRota).push(f);
+
         });
 
-        [...rotas.entries()].forEach(([rota, fontesRota]) => {
-          const blocoRota = el(
-            "details", undefined, "hierarquia-rota"
+        // 3. Ordenar rotas pelo subtotal de MP
+        const rotasOrdenadas = [...rotas.entries()]
+          .sort((a, b) =>
+            somar(b[1]) - somar(a[1])
           );
 
-          blocoRota.append(
-            resumoDetalhe(rota, somar(fontesRota))
-          );
+        rotasOrdenadas.forEach(
+          ([rota, fontesRota]) => {
 
-          const conteudo = el(
-            "div", undefined, "hierarquia-conteudo"
-          );
+            const blocoRota = el(
+              "details",
+              undefined,
+              "hierarquia-rota"
+            );
 
-          conteudo.append(tabelaFontes(fontesRota));
-          blocoRota.append(conteudo);
+            blocoRota.append(
+              resumoDetalhe(
+                rota,
+                somar(fontesRota)
+              )
+            );
 
-          if (busca) blocoRota.open = true;
+            const conteudo = el(
+              "div",
+              undefined,
+              "hierarquia-conteudo"
+            );
 
-          blocoTipo.append(blocoRota);
-        });
+            // 4. Ordenar equipamentos pelo MP
+            const fontesOrdenadas = [...fontesRota]
+              .sort((a, b) => {
+
+                const valorA = Number.isFinite(a.mp)
+                  ? a.mp
+                  : -Infinity;
+
+                const valorB = Number.isFinite(b.mp)
+                  ? b.mp
+                  : -Infinity;
+
+                return valorB - valorA;
+
+              });
+
+            conteudo.append(
+              tabelaFontes(fontesOrdenadas)
+            );
+
+            blocoRota.append(conteudo);
+
+            if (busca) {
+              blocoRota.open = true;
+            }
+
+            blocoTipo.append(blocoRota);
+
+          }
+        );
+
       }
 
-      if (busca) blocoTipo.open = true;
+      if (busca) {
+        blocoTipo.open = true;
+      }
 
       blocoArea.append(blocoTipo);
+
       categoriasVisiveis++;
+
     });
 
-    if (categoriasVisiveis || (!busca && !nomes.length)) {
+    if (
+      categoriasVisiveis ||
+      (!busca && !nomes.length)
+    ) {
+
       if (!nomes.length) {
-        blocoArea.append(el(
-          "p",
-          "Detalhamento individual ainda não cadastrado.",
-          "hierarquia-vazio"
-        ));
+
+        blocoArea.append(
+          el(
+            "p",
+            "Detalhamento individual ainda não cadastrado.",
+            "hierarquia-vazio"
+          )
+        );
+
       }
 
-      if (busca) blocoArea.open = true;
+      if (busca) {
+        blocoArea.open = true;
+      }
 
       destino.append(blocoArea);
+
       exibidas++;
+
     }
+
   });
 
   if (!exibidas) {
-    destino.append(el(
-      "p", "Nenhuma fonte encontrada.", "hierarquia-vazio"
-    ));
+
+    destino.append(
+      el(
+        "p",
+        "Nenhuma fonte encontrada.",
+        "hierarquia-vazio"
+      )
+    );
+
   }
 
-  document.getElementById("status-hierarquia").textContent =
-    exibidas + " área(s) exibida(s). " +
+  document.getElementById(
+    "status-hierarquia"
+  ).textContent =
+    exibidas +
+    " área(s) exibida(s). " +
+    "Ordenação decrescente por MP (kg/h). " +
     "Os totais não são recalculados pela pesquisa.";
-}
 
-/* =====================================================
+}/* =====================================================
    ABA 2 - HIERARQUIA EXPANSÍVEL DA SINTERIZAÇÃO
    ===================================================== */
 
